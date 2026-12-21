@@ -1,0 +1,50 @@
+#include<bits/stdc++.h>
+using namespace std;
+#define ll long long
+int t;
+ll X[5],Y[5],U[5],V[5],p[5],q[5];
+bool check(int a,int b,int c,int d){
+    if(a==1&&b==0&&c==0&&d==1) return 1;
+    if(a==1&&b==1&&c==0&&d==-1) return 1;
+    if(a==-1&&b==0&&c==1&&d==1) return 1;
+    if(a==0&&b==1&&c==-1&&d==-1) return 1;
+    if(a==0&&b==-1&&c==-1&&d==0) return 1;
+    if(a==-1&&b==-1&&c==1&&d==0) return 1;
+    return 0;
+}
+void solve(){
+    for(int i=1;i<=3;i++) cin>>X[i]>>Y[i];
+    for(int i=1;i<=3;i++) cin>>U[i]>>V[i];
+	ll ax=X[2]-X[1],ay=Y[2]-Y[1],bx=X[3]-X[1],by=Y[3]-Y[1];
+	for(int i=1;i<=3;i++){
+		ll tmp=(U[i]-X[1])*ay-(V[i]-Y[1])*ax;
+		ll cnt=bx*ay-ax*by;
+		if(tmp%cnt!=0){
+			cout<<"No\n";
+			return ;
+		}
+		q[i]=tmp/cnt;
+		tmp=U[i]-X[1]-q[i]*bx;
+		if(ax==0&&tmp!=0||ax!=0&&tmp%ax!=0){
+			cout<<"No\n";
+			return ;
+		}
+		if(tmp==0) p[i]=0;
+		else p[i]=tmp/ax;
+	}
+	if((p[1]-q[1])%3!=0){
+		cout<<"No\n";
+		return ;
+	}
+	ll a=p[2]-p[1],b=p[3]-p[1],c=q[2]-q[1],d=q[3]-q[1];
+	if(check(a,b,c,d)) cout<<"Yes\n";
+	else cout<<"No\n";
+}
+int main(){
+    ios::sync_with_stdio(0);
+	cin.tie(0);
+	cout.tie(0);
+	cin>>t;
+    while(t--) solve();
+    return 0;
+}

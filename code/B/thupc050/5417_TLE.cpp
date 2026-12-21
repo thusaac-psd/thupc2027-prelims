@@ -1,0 +1,122 @@
+#include<iostream>
+#include<cstdio>
+#include<algorithm>
+#include<vector>
+#include<cstring>
+#define vector basic_string
+#define ll long long
+using namespace std;
+const int MAXN=2e5+5;
+const int N=1.6e7+5;
+vector<ll>ha[MAXN];
+vector<ll>ha2[MAXN];
+vector<pair<int,int> >a;
+const int B=13131;
+const ll mod1=1e13+7;
+int n;
+ll p[N];
+ll pw[N];
+int low[MAXN],dfn[MAXN],dfl;
+vector<int>ed[MAXN];
+int siz=0;bool fl;
+void tarj(int x){
+	if(!fl)return;
+	siz+=(x<=n);
+	dfn[x]=low[x]=++dfl;
+	for(int i=0;i<ed[x].size();i++){
+		if(!dfn[ed[x][i]]){
+			tarj(ed[x][i]);
+			low[x]=min(low[x],low[ed[x][i]]);
+		}else{
+			low[x]=min(low[x],dfn[ed[x][i]]);
+		}
+	}
+	if(low[x]==dfn[x]){
+		if(x!=1){
+//			printf("%d\n",x);
+			fl=false;
+		}
+	}
+}
+int len=0;
+bool check(int x){
+	dfl=0;
+	for(int i=1;i<=n+len;i++){
+		ed[i].clear();dfn[i]=low[i]=0;
+	}
+	for(int i=1;i<=n;i++){
+		for(int j=x-1;j<ha2[i].size();j++){
+			if(ha2[i][j]!=-1){
+				ed[ha2[i][j]+n].push_back(i);
+			}
+		}
+	}
+	for(int i=1;i<=n;i++){
+		
+		for(int j=x-1;j<ha[i].size();j++){
+			if(ed[ha[i][j]+n].size())ed[i].push_back(ha[i][j]+n);
+		}
+	}
+	siz=0;fl=true;
+	tarj(1);
+	if(siz==n&&fl)return true;
+	return false;
+}
+int main(){
+	std::ios::sync_with_stdio(false);
+	std::cin.tie(nullptr);
+	cin>>n;
+	pw[0]=1;
+	for(int i=1;i<N;i++){
+		pw[i]=pw[i-1]*B%mod1;
+	}
+	int minl=1e9+7;
+	for(int i=1;i<=n;i++){
+		string s;cin>>s;
+		minl=min(minl,(int)s.length());
+		for(int j=0;j<s.length();j++){
+			if(!j){
+				ha[i].push_back(s[j]);
+			}else{
+				ll v=ha[i].back();
+				ha[i].push_back((v*B+s[j])%mod1);
+			}
+			p[++len]=ha[i].back();
+		}
+		for(int j=s.length()-1;j>=0;j--){
+			if(j==s.length()-1){
+				ha2[i].push_back(s[j]);
+			}else{
+				ll v=ha2[i].back();
+				ha2[i].push_back((v+s[j]*pw[s.length()-j-1]%mod1)%mod1);
+			}
+		}
+	}
+	sort(p+1,p+1+len);
+	len=unique(p+1,p+1+len)-p-1;
+	for(int i=1;i<=n;i++){
+		for(int j=0;j<ha[i].size();j++){
+			ha[i][j]=lower_bound(p+1,p+1+len,ha[i][j])-p;
+			int t=lower_bound(p+1,p+1+len,ha2[i][j])-p;
+			if(p[t]==ha2[i][j])ha2[i][j]=t;
+			else ha2[i][j]=-1;
+//			printf("%lld %lld\n",ha[i][j],ha2[i][j]);
+		}
+//		printf("\n\n");
+	}
+//	check(2);return 0;
+	int l=1,r=minl;
+	if(!check(1)){
+		cout<<0;
+		return 0;
+	}
+	while(l<r){
+		int mid=(l+r+1)>>1;
+		if(check(mid)){
+			l=mid;
+		}else{
+			r=mid-1;
+		}
+	}
+	cout<<l;
+}

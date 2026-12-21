@@ -1,0 +1,56 @@
+#include<bits/stdc++.h>
+#define int long long
+using namespace std;
+
+int n, xa, ya, xb, yb, xc, yc, xd, yd, xe, ye, xf, yf;
+double dis(int sx, int sy, int tx, int ty)
+{
+	return sqrt((sx - tx) * (sx - tx) + (sy - ty) * (sy - ty));
+}
+bool chk()
+{
+	if(dis(xa, ya, xb, yb) != dis(xd, yd, xe, ye)) return 0;
+	if(dis(xa, ya, xc, yc) != dis(xd, yd, xf, yf)) return 0;
+	if(dis(xb, yb, xc, yc) != dis(xe, ye, xf, yf)) return 0;
+	if(dis(xa, ya, xd, yd) == dis(xb, yb, xe, ye) && dis(xa, ya, xd, yd) == dis(xc, yc, xf, yf) && xa > xb == xd > xe && xa > xc == xd > xf && xb > xc == xe > xf) return 1;
+	xa = xb + xc - xa;
+	ya = yb + yc - ya;
+	if(dis(xa, ya, xd, yd) == dis(xb, yb, xe, ye) && dis(xa, ya, xd, yd) == dis(xc, yc, xf, yf) && xa > xb == xd > xe && xa > xc == xd > xf && xb > xc == xe > xf) return 1;
+	return 0;
+}
+int gcd(int x, int y)
+{
+	if(!y) return x;
+	return gcd(y, x % y);
+}
+bool chk2()
+{
+	int x = abs(xa - xd), y = abs(ya - yd), px = abs(xa * 2 - xb - xc), py = abs(ya * 2 - yb - yc);
+	if(!px && x || !py && y) return 0;
+	return ((!(x % px)) && (!(y % py)) && (!((x / px + y / py) & 1)));
+}
+
+signed main()
+{
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+	cin >> n;
+	while(n--)
+	{
+		cin >> xa >> ya >> xb >> yb >> xc >> yc;
+		cin >> xd >> yd >> xe >> ye >> xf >> yf;
+		if(!chk())
+		{
+			cout << "No" << endl;
+			continue;
+		}
+		if(!chk2())
+		{
+			cout << "No" << endl;
+			continue;
+		}
+		cout << "Yes" << endl;
+	}
+	return 0;
+}

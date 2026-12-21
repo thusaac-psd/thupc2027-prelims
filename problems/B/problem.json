@@ -1,0 +1,368 @@
+{
+ "label": "B",
+ "title": "如果我是dj",
+ "time_limit_ms": 3500,
+ "memory_limit_kb": 1048576,
+ "problem_type": "batch",
+ "checker_format": "tokens",
+ "languages": {
+  "cpp": [
+   "solution.cpp"
+  ],
+  "java": [
+   "Main.java"
+  ],
+  "python3": [
+   "solution.py"
+  ]
+ },
+ "compilation": null,
+ "num_tests": 38,
+ "total_score": 100.0,
+ "tests": [
+  {
+   "file": "01",
+   "label": "1",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 30,
+   "output_bytes": 3
+  },
+  {
+   "file": "02",
+   "label": "2",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 14999998,
+   "output_bytes": 9
+  },
+  {
+   "file": "03",
+   "label": "3",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15,
+   "output_bytes": 3
+  },
+  {
+   "file": "04",
+   "label": "4",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 25,
+   "output_bytes": 3
+  },
+  {
+   "file": "05",
+   "label": "5",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15000009,
+   "output_bytes": 9
+  },
+  {
+   "file": "06",
+   "label": "6",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 26,
+   "output_bytes": 3
+  },
+  {
+   "file": "07",
+   "label": "7",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15300008,
+   "output_bytes": 3
+  },
+  {
+   "file": "08",
+   "label": "8",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 6300008,
+   "output_bytes": 3
+  },
+  {
+   "file": "09",
+   "label": "9",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 3810499,
+   "output_bytes": 3
+  },
+  {
+   "file": "10",
+   "label": "10",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 9900008,
+   "output_bytes": 4
+  },
+  {
+   "file": "11",
+   "label": "11",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000027,
+   "output_bytes": 3
+  },
+  {
+   "file": "12",
+   "label": "12",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000023,
+   "output_bytes": 3
+  },
+  {
+   "file": "13",
+   "label": "13",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15300008,
+   "output_bytes": 4
+  },
+  {
+   "file": "14",
+   "label": "14",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000036,
+   "output_bytes": 3
+  },
+  {
+   "file": "15",
+   "label": "15",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15000007,
+   "output_bytes": 9
+  },
+  {
+   "file": "16",
+   "label": "16",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000049,
+   "output_bytes": 3
+  },
+  {
+   "file": "17",
+   "label": "17",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15000005,
+   "output_bytes": 10
+  },
+  {
+   "file": "18",
+   "label": "18",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000039,
+   "output_bytes": 3
+  },
+  {
+   "file": "19",
+   "label": "19",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 19,
+   "output_bytes": 3
+  },
+  {
+   "file": "20",
+   "label": "20",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15,
+   "output_bytes": 3
+  },
+  {
+   "file": "21",
+   "label": "21",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 19,
+   "output_bytes": 3
+  },
+  {
+   "file": "22",
+   "label": "22",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13467658,
+   "output_bytes": 3
+  },
+  {
+   "file": "23",
+   "label": "23",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13500423,
+   "output_bytes": 3
+  },
+  {
+   "file": "24",
+   "label": "24",
+   "score": 3.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13500423,
+   "output_bytes": 3
+  },
+  {
+   "file": "25",
+   "label": "25",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15000229,
+   "output_bytes": 8
+  },
+  {
+   "file": "26",
+   "label": "26",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15200008,
+   "output_bytes": 4
+  },
+  {
+   "file": "27",
+   "label": "27",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 15003006,
+   "output_bytes": 6
+  },
+  {
+   "file": "28",
+   "label": "28",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000063,
+   "output_bytes": 3
+  },
+  {
+   "file": "29",
+   "label": "29",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000056,
+   "output_bytes": 3
+  },
+  {
+   "file": "30",
+   "label": "30",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000123,
+   "output_bytes": 3
+  },
+  {
+   "file": "31",
+   "label": "31",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 1800008,
+   "output_bytes": 4
+  },
+  {
+   "file": "32",
+   "label": "32",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 4200008,
+   "output_bytes": 4
+  },
+  {
+   "file": "33",
+   "label": "33",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000071,
+   "output_bytes": 3
+  },
+  {
+   "file": "34",
+   "label": "34",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 10000127,
+   "output_bytes": 3
+  },
+  {
+   "file": "35",
+   "label": "35",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13631499,
+   "output_bytes": 3
+  },
+  {
+   "file": "36",
+   "label": "36",
+   "score": 2.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 48,
+   "output_bytes": 3
+  },
+  {
+   "file": "37",
+   "label": "sample1",
+   "score": 2.0,
+   "is_sample": true,
+   "description": null,
+   "input_bytes": 30,
+   "output_bytes": 3
+  },
+  {
+   "file": "38",
+   "label": "sample2",
+   "score": 2.0,
+   "is_sample": true,
+   "description": null,
+   "input_bytes": 13,
+   "output_bytes": 3
+  }
+ ],
+ "files": [],
+ "statement_content_as_stored": "本题题面请见比赛附件中的 PDF 文件（day1_encrypted.pdf），请在比赛主页的「附件」处下载。\r\n\r\nPDF 密码为 `20261213#Memorable.Trust!`。"
+}

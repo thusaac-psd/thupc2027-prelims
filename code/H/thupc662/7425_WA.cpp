@@ -1,0 +1,65 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long
+vector<int> b[2010000];
+ll mx1[2010000],mx2[2010000],a[2010000];
+int fa[2010000];
+void dfs(int u,int from)
+{
+    fa[u]=from;
+    for (auto v:b[u]){
+        if (v==from) continue;
+        dfs(v,u);
+        int M=mx1[v]+max(a[v]-a[u],0ll);
+        if (mx1[u]<M) {
+            mx2[u]=mx1[u];
+            mx1[u]=M;
+        }
+        else if (mx2[u]<mx1[v]+M) mx2[u]=M;
+        mx2[u]=max(mx2[u],mx1[v]+min(a[v]-a[u],0ll));
+    }
+    mx1[u]=max(-a[u],mx1[u]);
+    mx2[u]=max(-a[u],mx2[u]);
+}
+ll f[2010000];
+ll ans=0;
+void getans(int u,int from)
+{
+    ans+=max(0ll,f[u]-f[fa[u]]);
+    ans+=max(0ll,f[u]+a[u]-f[fa[u]]-a[fa[u]]);
+    for (auto v:b[u]){
+        if (v==from) continue;
+        f[v]=max(mx2[v],min(mx1[v],f[u]-min(a[v]-a[u],0ll)));
+        getans(v,u);
+    }
+}
+void solve()
+{
+    int n;
+    cin>>n;
+    for (int i=1;i<=n;i++) cin>>a[i];
+    for (int i=1;i<n;i++){
+        int u,v;
+        cin>>u>>v;
+        b[u].push_back(v);
+        b[v].push_back(u);
+    }
+    dfs(1,0);
+    f[1]=mx2[1];
+    getans(1,0);
+    cout<<ans<<'\n';
+    for (int i=1;i<=n;i++){
+        fa[i]=f[i]=a[i]=mx1[i]=mx2[i]=0;
+        b[i].clear();
+    }
+    ans=0;
+    return ;
+}
+signed main()
+{
+    int T;
+    cin>>T;
+    while (T--){
+        solve();
+    }
+}

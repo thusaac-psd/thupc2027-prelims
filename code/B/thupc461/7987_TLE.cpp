@@ -1,0 +1,231 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+typedef long long ll;
+typedef pair<ll, ll> pii;
+#define fi first
+#define se second
+#define mkp make_pair
+#define pb push_back
+#define eb emplace_back
+
+const ll N = 1.5e5 + 5;
+const ll inf = 0x3f3f3f3f;
+const ll INF = 0x3f3f3f3f3f3f3f3f;
+
+const int M = 1.5e7 + 5;
+
+int n, tot, cnt, st;
+int head[M], nxt[M], fa[M], fail[M];
+char c[M];
+bool ed[M];
+
+int pos[N], dep[M];
+
+int bfn[M];
+int q[N], l, r;
+int vis[M], tag[M], ok[M];
+int cur;
+int rt[27][27][27];
+
+int stk[N];
+int val[N], linkn[N];
+vector<int> buk;
+
+inline int get(int x, int ch) {
+    for (int i = head[x]; i; i = nxt[i])
+        if (c[i] == ch)
+            return i;
+    return 0;
+}
+inline int insrt(string &s) {
+    int x = 0, i = 0, len = s.size();
+    for (; i < len; i++) {
+        int y = get(x, s[i] - 'a' + 1);
+        if (!y)
+            break;
+        x = y;
+    }
+    for (; i < len; i++) {
+        int y = ++tot;
+        c[y] = s[i] - 'a' + 1;
+        dep[y] = dep[x] + 1;
+        fa[y] = x;
+        nxt[y] = head[x];
+        head[x] = y;
+        x = y;
+    }
+    if (!ed[x])
+        ed[x] = 1, cnt++;
+    return x;
+}
+void init() {
+    for (int x = head[0]; x; x = nxt[x]) {
+        rt[0][0][(int)c[x]] = x;
+        ok[x] = 1;
+    }
+    for (int x = head[0]; x; x = nxt[x]) { 
+        int a = c[x];
+        for (int i = 1; i <= 26; i++)
+            rt[0][a][i] = rt[0][0][i];
+        for (int y = head[x]; y; y = nxt[y]) {
+            int b = c[y];
+            rt[0][a][b] = y;
+            fail[y] = rt[0][0][b];
+            ok[y] = 1;
+        }
+    }
+
+    for (int x = head[0]; x; x = nxt[x]) {
+        for (int y = head[x]; y; y = nxt[y]) {
+            int a = c[x], b = c[y], f = fail[y];
+            for (int i = 1; i <= 26; i++)
+                rt[a][b][i] = rt[0][(int)c[f]][i];
+            for (int z = head[y]; z; z = nxt[z])
+                rt[a][b][(int)c[z]] = z;
+        }
+    }
+    ok[0] = 1;
+}
+inline void build() {
+    init();
+    vector<int> q;
+    for (int i = 1; i <= tot; i++) {
+        if (ok[i])
+            continue;
+        q.pb(i);
+        while (!q.empty()) {
+            int x = q.back();
+            if (!ok[fa[x]]) {
+                q.pb(fa[x]);
+                continue;
+            }
+            int f = fail[x] ? fail[x] : fail[fa[x]];
+            int ch = c[x], y = 0;
+            while (dep[f] > 2) {
+                y = get(f, ch);
+                if (y || !ok[f])
+                    break;
+                f = fail[f];
+            }
+            if (dep[f] <= 2)
+                y = rt[(int)c[fa[f]]][(int)c[f]][ch];
+            else if (!y) {
+                fail[x] = f;
+                q.pb(f);
+                continue;
+            }
+
+            fail[x] = y;
+            ok[x] = 1;
+            q.pop_back();
+        }
+    }
+}
+
+inline void dfs(int x) {
+    if (vis[x] == cur)
+        return ;
+    int top = 0;
+    while (x) {
+        vis[x] = cur;
+        if (ed[x])
+            q[++r] = x;
+        int son = 0;
+        for (int y = head[x]; y; y = nxt[y]) {
+            if (vis[y] == cur)
+                continue;
+            if (!son)
+                son = y;
+            else 
+                stk[++top] = y;
+        }
+        if (son)
+            x = son;
+        else if (top) 
+            x = stk[top--];
+        else
+            break;
+    }
+}
+inline void jump(int id, int x, int k, int *up) {
+    while (x && tag[x] != cur) {
+        tag[x] = cur;
+        if (dep[x] < k) {
+            val[id] = x;
+            linkn[id] = buk[dep[x]];
+            buk[dep[x]] = id;
+            return ;
+        }
+        dfs(x);
+        x = up[x];
+    }
+}
+int calc(int *up, int mx) {
+    cur++;
+    l = 1, r = 0;
+    buk.assign(mx + 1, 0);
+    jump(1, st, mx, up);
+    for (int k = mx; k >= 1; k--) {
+        for (int i = buk[k], j; i; i = j) {
+            j = linkn[i];
+            int x = val[i];
+            dfs(x);
+            jump(i, up[x], k, up);
+        }
+        while (l <= r) {
+            int x = q[l++];
+            if (x != st)
+                jump(l, x, k, up);
+        }
+        if (r == cnt)
+            return k;
+    }
+    return 0;
+}
+void slv() {
+    cin >> n;
+    string s;
+    int mn = inf;
+    for (int i = 1; i <= n; i++) {
+        cin >> s;
+        pos[i] = insrt(s);
+        if (s.size() < mn)
+            mn = s.size(), st = pos[i];
+    }
+    if (cnt == 1) {
+        cout << mn << '\n';
+        return ;
+    }
+    
+    build();
+    int ans = calc(fail, mn);
+    if (!ans) {
+        cout << "0\n";
+        return ;
+    }
+    memset(head, 0, (tot + 1) * sizeof(int));
+    for (int i = 1; i <= n; i++) {
+        int x = pos[i];
+        while (x && ok[x]) {
+            ok[x] = 0;
+            int y = fail[x];
+            nxt[x] = head[y];
+            head[y] = x;
+            x = y;
+        }
+    }
+    ans = min(ans, calc(fa, ans));
+    cout << ans << '\n';
+}
+
+int main() {
+    ios::sync_with_stdio(0);
+    cin.tie(0), cout.tie(0);
+    ll T = 1;
+    // cin >> T;
+    while (T--)
+        slv();
+    cerr << "time use:" << 1. * clock() / CLOCKS_PER_SEC << '\n';
+    return 0;
+}

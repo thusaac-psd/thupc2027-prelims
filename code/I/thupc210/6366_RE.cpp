@@ -1,0 +1,80 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+int T, x[6], y[6], xa, ya, xb, yb, xc, yc;
+bool same(){
+	return x[0] == x[3] && y[0] == y[3] && x[1] == x[4] && y[1] == y[4] && x[2] == x[5] && y[2] == y[5];
+}
+void flip(int i, int j, int k){
+	x[k] = x[i]+x[j]-x[k];
+	y[k] = y[i]+y[j]-y[k];
+	return;
+}
+void solve(){
+	for(int i = 0; i < 6; i++) cin >> x[i] >> y[i];
+	xa = 2*x[1]-x[2]-x[0];
+	ya = 2*y[1]-y[2]-y[0];
+	xb = 2*x[2]-x[1]-x[0];
+	yb = 2*y[2]-y[1]-y[0];
+	xc = x[3]-x[0];
+	yc = y[3]-y[0];
+	if((xc*ya-yc*xa)%(xb*ya-yb*xa)){
+		cout << "No\n";
+		return;
+	}
+	int q = (xc*ya-yc*xa)/(xb*ya-yb*xa);
+	if((xc-q*xb)%xa){
+		cout << "No\n";
+		return;
+	}
+	int p = (xc-q*xb)/xa;
+	int delx = x[3]-x[0], dely = y[3]-y[0];
+	for(int i = 0; i < 3; i++){
+		x[i] += delx;
+		y[i] += dely;
+	}
+	if(same()){
+		cout << "Yes\n";
+		return;
+	}
+	flip(0, 1, 2);
+	if(same()){
+		cout << "Yes\n";
+		return;
+	}
+	flip(0, 2, 1);
+	if(same()){
+		cout << "Yes\n";
+		return;
+	}
+	flip(0, 1, 2);
+	if(same()){
+		cout << "Yes\n";
+		return;
+	}
+	flip(0, 2, 1);
+	if(same()){
+		cout << "Yes\n";
+		return;
+	}
+	flip(0, 1, 2);
+	if(same()){
+		cout << "Yes\n";
+		return;
+	}
+	flip(0, 2, 1);
+	if(same()){
+		cout << "Yes\n";
+		return;
+	}
+	cout << "No\n";
+	return;
+}
+signed main(){
+	ios::sync_with_stdio(0);
+	cin.tie(0);
+	cout.tie(0);
+	cin >> T;
+	while(T--) solve();
+	return 0;
+}

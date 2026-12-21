@@ -1,0 +1,109 @@
+#include<bits/stdc++.h>
+using namespace std;
+long long a[200005];
+queue<int> g[105][105];
+int cn[105][105];
+int n;
+int m2,m3;
+int op1[200005],op2[200005],op3[200005],op4[200005],opn;
+int main()
+{
+    //freopen("1.in","r",stdin);
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    int T;
+    cin>>T;
+    while(T--)
+    {
+        cin>>n;
+        memset(cn,0,sizeof(cn));
+        long long sum=0;
+        for(int i=1;i<=n;i++)
+        {
+            cin>>a[i];
+            sum+=a[i];
+        }
+        m2=0,m3=0;
+        while(sum%2==0)
+        {
+            sum/=2;
+            m2++;
+        }
+        while(sum%3==0)
+        {
+            sum/=3;
+            m3++;
+        }
+        for(int i=0;i<=m2;i++)
+            for(int j=0;j<=m3;j++)
+                while(!g[i][j].empty())
+                    g[i][j].pop();
+        bool flag=1;
+        for(int i=1;i<=n;i++)
+        {
+            int cn2=0,cn3=0;
+            long long x=a[i];
+            while(x%2==0)
+                x/=2,cn2++;
+            while(x%3==0)
+                x/=3,cn3++;
+            if(x!=sum)
+                flag=0;
+            g[cn2][cn3].push(i);
+            cn[cn2][cn3]++;
+        }
+        if(!flag)
+        {
+            cout<<"No\n";
+            continue;
+        }
+        opn=0;
+        for(int i=0;i<=m2;i++)
+        {
+            for(int j=0;j<m3;j++)
+            {
+                while(cn[i][j]>=3 && (i==m2 || cn[i][j]%2!=0))
+                {
+                    cn[i][j]-=3;
+                    cn[i][j+1]++;
+                    opn++;
+                    op1[opn]=3;
+                    op2[opn]=g[i][j].front(),g[i][j].pop();
+                    op3[opn]=g[i][j].front(),g[i][j].pop();
+                    op4[opn]=g[i][j].front(),g[i][j].pop();
+                    g[i][j+1].push(min(op2[opn],min(op3[opn],op4[opn])));
+                }
+                while(cn[i][j]>=2)
+                {
+                    cn[i][j]-=2;
+                    cn[i+1][j]++;
+                    opn++;
+                    op1[opn]=2;
+                    op2[opn]=g[i][j].front(),g[i][j].pop();
+                    op3[opn]=g[i][j].front(),g[i][j].pop();
+                    g[i+1][j].push(min(op2[opn],op3[opn]));
+                }
+                if(cn[i][j])
+                {
+                    flag=0;
+                    break;
+                }
+            }
+        }
+        if(flag==0)
+        {
+            cout<<"No\n";
+            continue;
+        }
+        cout<<"Yes\n";
+        cout<<opn<<'\n';
+        for(int i=1;i<=opn;i++)
+        {
+            if(op1[i]==2)
+                cout<<op1[i]<<' '<<op2[i]<<' '<<op3[i]<<'\n';
+            else
+                cout<<op1[i]<<' '<<op2[i]<<' '<<op3[i]<<' '<<op4[i]<<'\n';
+        }
+    }
+    return 0;
+}

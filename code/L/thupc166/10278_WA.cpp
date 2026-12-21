@@ -1,0 +1,234 @@
+#include<bits/stdc++.h>
+#define N 2020
+#define mod 1000000007
+int read()
+{
+    int x=0,f=0; char ch=getchar();
+    while(ch<'0'||ch>'9')f|=ch=='-',ch=getchar();
+    while(ch>='0'&&ch<='9')x=x*10+(ch-'0'),ch=getchar();
+    return f?-x:x;
+}
+
+int Add(int x,int y){return x+y<mod?x+y:x+y-mod;}
+int Sub(int x,int y){return x<y?x-y+mod:x-y;}
+void Pls(int &x,int y){x=Add(x,y);}
+void Dec(int &x,int y){x=Sub(x,y);}
+int Mul(int x,int y){long long r=1ll*x*y; return r<mod?r:r%mod;}
+int power(int x,int p){int r=1; for(;p;p>>=1,x=Mul(x,x))if(p&1)r=Mul(r,x); return r;}
+
+int n,k,a[N],ans,B;
+std::vector<int>G[N];
+
+void add(int u,int v){G[u].push_back(v),G[v].push_back(u);}
+
+void dfs(int u,int fa,int dis,int av)
+{
+	if(dis+k==abs(av-a[u])) ++ans;
+	for(auto v:G[u]) if(v!=fa)
+		dfs(v,u,dis+1,av);
+}
+
+int ys1[N],m1,ys2[N],m2,dep[N],fat[N];
+
+void dfs1(int u,int fa=0)
+{
+	fat[u]=fa;
+	dep[u]=dep[fa]+1;
+	ys1[++m1]=a[u]+dep[u];
+	ys2[++m2]=a[u]-dep[u];
+	for(auto v:G[u]) if(v!=fa)
+		dfs1(v,u);
+}
+
+int c1[N][N],c2[N][N],d1[N][N],d2[N][N];
+int f[N][N],g[N][N];
+
+void dfs2(int u)
+{
+	std::vector<int>sons;
+	sons.push_back(0);
+	for(auto v:G[u]) if(v!=fat[u]) dfs2(v),sons.push_back(v);
+	for(int i=1;i<=n;++i) f[u][i]=g[u][i]=0;
+	static int pre[N],suf[N];
+	for(int j=1,i,v;j<=m1;++j)
+	{
+		pre[0]=suf[sons.size()]=1;	
+		for(i=1;i<sons.size();++i)
+		{
+			v=sons[i];
+			pre[i]=Mul(pre[i-1],d1[v][j]+1);
+		}
+		for(i=sons.size()-1;i;--i)
+		{
+			v=sons[i];
+			suf[i]=Mul(suf[i+1],d1[v][j]+1);
+		}
+		for(i=1;i<sons.size();++i)
+		{
+			v=sons[i];
+			Pls(f[u][j],Mul(f[v][j],Mul(pre[i-1],suf[i+1])));
+		}
+		Pls(f[u][j],Sub(suf[1],1));
+	}
+
+	for(int j=1,i,v;j<=m2;++j)
+	{
+		pre[0]=suf[sons.size()]=1;	
+		for(i=1;i<sons.size();++i)
+		{
+			v=sons[i];
+			pre[i]=Mul(pre[i-1],d2[v][j]+1);
+		}
+		for(i=sons.size()-1;i;--i)
+		{
+			v=sons[i];
+			suf[i]=Mul(suf[i+1],d2[v][j]+1);
+		}
+		for(i=1;i<sons.size();++i)
+		{
+			v=sons[i];
+			Pls(g[u][j],Mul(g[v][j],Mul(pre[i-1],suf[i+1])));
+		}
+		Pls(g[u][j],Sub(suf[1],1));
+	}
+}
+
+int A[N],ma;
+
+void dfs3(int u,int fa=0,int dis=0)
+{
+	if(dis==B) A[++ma]=a[u];
+	for(auto v:G[u]) if(v!=fa) dfs3(v,u,dis+1);
+}
+
+void cmin(int &x,int y){x>y?x=y:0;}
+
+void dfs4(int u)
+{
+	std::vector<int>sons;
+	for(auto v:G[u]) if(v!=fat[u]) dfs4(v),sons.push_back(v);
+	for(int i=1;i<=n;++i) f[u][i]=g[u][i]=0;
+	for(int i=1;i<=n;++i) for(auto v:sons)
+		Pls(f[u][i],f[v][i]),Pls(g[u][i],g[v][i]);
+	// ans=0;
+	int i=1,j=1;
+	while(i<=m1&&j<=m2)
+	{
+		if(ys1[i]-dep[u]==ys2[j]+dep[u])
+		{
+			Pls(ans,Mul(Mul(f[u][i],g[u][j]),1+(ys1[i]-dep[u]==a[u])));
+			for(auto v:sons) Dec(ans,Mul(f[v][i],g[v][j]));
+			++i,++j;
+		}else if(ys1[i]-dep[u]<ys2[j]+dep[u]) ++i;
+		else ++j;
+	}
+	int p1=std::lower_bound(ys1+1,ys1+1+m1,a[u]+dep[u])-ys1;
+	Pls(ans,f[u][p1]);
+	int p2=std::lower_bound(ys2+1,ys2+1+m2,a[u]-dep[u])-ys2;
+	Pls(ans,g[u][p2]);
+
+	f[u][p1]=Add(Mul(f[u][p1],2),1);
+	g[u][p2]=Add(Mul(g[u][p2],2),1);
+
+	// printf("[%d, %d]\n",u,ans);
+}
+
+void work()
+{
+	n=read(),k=read();
+	for(int i=1;i<=n;++i) G[i].clear();
+	for(int i=1;i<n;++i) add(read(),read());
+	for(int i=1;i<=n;++i) a[i]=read();
+	if(k>0||k%2!=0)
+	{
+		ans=0;
+		for(int i=1;i<=n;++i) dfs(i,0,0,a[i]);
+		printf("%d\n",ans/2+n);
+		return;
+	}
+	B=(-k)/2;
+	m1=m2=0;
+	dfs1(1);
+	std::sort(ys1+1,ys1+1+m1);
+	std::sort(ys2+1,ys2+1+m2);
+	m1=std::unique(ys1+1,ys1+1+m1)-ys1-1;
+	m2=std::unique(ys2+1,ys2+1+m2)-ys2-1;
+	if(!B) // todo
+	{
+		ans=n;
+		dfs4(1);
+		printf("%d\n",ans);
+		return;
+	}
+	for(int i=1,j;i<=n;++i)for(j=1;j<=n;++j)
+		c1[i][j]=c2[i][j]=d1[i][j]=d2[i][j]=0;
+
+	for(int i=1,p,j,x;i<=n;++i)
+	{
+		if(dep[i]<B) continue;
+		x=i;
+		for(j=1;j<B;++j) x=fat[x];
+		p=std::lower_bound(ys1+1,ys1+1+m1,a[i]+dep[i])-ys1;
+		++d1[x][p],++c1[fat[x]][p];
+		p=std::lower_bound(ys2+1,ys2+1+m2,a[i]-dep[i])-ys2;
+		++d2[x][p],++c2[fat[x]][p];
+	}
+	
+	dfs2(1);
+	ans=n;
+	for(int x=1;x<=n;++x)
+	{
+		ma=0;
+		if(x!=1) dfs3(fat[x],x,1);
+		std::sort(A+1,A+1+ma);
+		int i=1,j=1,k=1;
+		while(i<=m1||j<=m2||k<=ma)
+		{
+			int w=2e9;
+			if(i<=m1) cmin(w,ys1[i]-dep[x]-B);
+			if(j<=m2) cmin(w,ys2[j]+dep[x]+B);
+			if(k<=ma) cmin(w,A[k]);
+			int p1=0,p2=0,c=0;
+			if(i<=m1&&w==ys1[i]-dep[x]-B) p1=i++;
+			if(j<=m2&&w==ys2[j]+dep[x]+B) p2=j++;
+			while(k<=ma&&w==A[k]) ++c,++k;
+
+			int f00=c+1,f10=0,f01=0,f11=0;
+			int su=0,sd=0,sc=c;
+
+			for(auto v:G[x]) if(v!=fat[x])
+			{
+				int k=p1?d1[v][p1]:-1;
+				if(!~k) k=p2?d2[v][p2]:0;
+				int c=Add(k,1),u=p1?f[v][p1]:0,d=p2?g[v][p2]:0;
+
+				Pls(sc,k),Pls(su,u),Pls(sd,d);
+
+				f11=Mul(f11,c);
+				Pls(f11,Mul(f01,u));
+				Pls(f11,Mul(f10,d));
+
+				f01=Mul(f01,c);
+				Pls(f01,Mul(f00,d));
+
+				f10=Mul(f10,c);
+				Pls(f10,Mul(f00,u));
+
+				f00=Mul(f00,c);
+			}
+
+			Pls(ans,f11);
+			Pls(ans,Sub(f01,sd));
+			Pls(ans,Sub(f10,su));
+			Pls(ans,Sub(f00,sc+1));
+		}
+		
+	}
+
+	printf("%d\n",ans);
+}
+
+main()
+{
+	for(int t=read();t--;work());
+}

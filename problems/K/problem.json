@@ -1,0 +1,133 @@
+{
+ "label": "K",
+ "title": "流星",
+ "time_limit_ms": 8500,
+ "memory_limit_kb": 1048576,
+ "problem_type": "batch",
+ "checker_format": "tokens",
+ "languages": {
+  "cpp": [
+   "solution.cpp"
+  ],
+  "java": [
+   "Main.java"
+  ],
+  "python3": [
+   "solution.py"
+  ]
+ },
+ "compilation": {
+  "cpp": {
+   "flags": [
+    "-O2",
+    "-std=c++17"
+   ],
+   "compiler": "/usr/bin/g++"
+  }
+ },
+ "num_tests": 11,
+ "total_score": 100.0,
+ "tests": [
+  {
+   "file": "01",
+   "label": "1",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 118,
+   "output_bytes": 55
+  },
+  {
+   "file": "02",
+   "label": "2",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 116,
+   "output_bytes": 55
+  },
+  {
+   "file": "03",
+   "label": "3",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 118,
+   "output_bytes": 54
+  },
+  {
+   "file": "04",
+   "label": "4",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 118,
+   "output_bytes": 55
+  },
+  {
+   "file": "05",
+   "label": "5",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 214,
+   "output_bytes": 110
+  },
+  {
+   "file": "06",
+   "label": "6",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 319,
+   "output_bytes": 163
+  },
+  {
+   "file": "07",
+   "label": "7",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 424,
+   "output_bytes": 216
+  },
+  {
+   "file": "08",
+   "label": "8",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 3805,
+   "output_bytes": 2185
+  },
+  {
+   "file": "09",
+   "label": "9",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 3805,
+   "output_bytes": 2170
+  },
+  {
+   "file": "10",
+   "label": "10",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 1411,
+   "output_bytes": 1152
+  },
+  {
+   "file": "11",
+   "label": "sample1",
+   "score": 9.0,
+   "is_sample": true,
+   "description": null,
+   "input_bytes": 71,
+   "output_bytes": 41
+  }
+ ],
+ "files": [],
+ "statement_content_as_stored": "本题题面请见比赛附件中的 PDF 文件（day1_encrypted.pdf），请在比赛主页的「附件」处下载。\r\n\r\nPDF 密码为 `20261213#Memorable.Trust!`。"
+}

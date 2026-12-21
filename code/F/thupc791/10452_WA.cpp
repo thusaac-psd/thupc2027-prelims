@@ -1,0 +1,141 @@
+#include<bits/stdc++.h>
+#define int long long 
+using namespace std;
+const int N = 2e5+5; 
+int n,a[N],sum=0,g=0,P,Q;
+bool flag=1;
+map<pair<int,int>,vector<int>> cnt;
+struct node{
+	int s;
+	vector<int> id;
+};
+vector<node> ans;
+int gcd(int x,int y){
+	if(y==0) return x;
+	return gcd(y,x%y);
+}
+int count_pow(int x,int p){
+	int res=0;
+	while(x%p==0){
+		res++;
+		x/=p;
+	}
+	return res;
+}
+int quick_power(int a,int b){
+	int res=1;
+	while(b){	
+		if(b%2==1) res=res*a;
+		a=a*a;		
+		b/=2;
+	}
+	return res;
+}
+void build(){
+	for(int i=1;i<=n;i++){
+		int p=count_pow(a[i]/g,2),q=count_pow(a[i]/g,3);
+		if(p>P||q>Q||quick_power(2,p)*quick_power(3,q)!=a[i]/g) flag=0;
+		cnt[{p,q}].push_back(i);
+	}
+}
+signed main(){
+	int T;
+	cin.tie(0);
+	cin>>T;
+	while(T--){
+		sum=0,g=0;
+		ans.clear();
+		cnt.clear();
+		flag=1;
+		cin>>n;
+		for(int i=1;i<=n;i++){
+			cin>>a[i];
+			g=gcd(a[i],g);
+			sum+=a[i];
+		}
+		P=count_pow(sum/g,2),Q=count_pow(sum/g,3);
+		if(quick_power(2,P)*quick_power(3,Q)!=sum/g) 
+			flag=0;
+		else build();
+		for(int s=0;s<=P+Q&&flag;s++){
+			for(int p=min(s,P);p>=0;p--){
+				int q=s-p;
+				if(q>Q) continue;
+				long long c=cnt[{p,q}].size();
+				if(c==0) continue;
+				if(p==P&&q==Q){
+					if(c!=1) 
+						flag=0;
+					continue;
+				}
+				if(c==1){
+					flag=0;
+					break;
+				}	 
+				if(!flag) break;
+				int a0=2*c%3,ansa=-114514,ansb=-114514;
+				for(int a=a0;a<=c/2;a+=3){
+					int b=(c-2*a)/3;
+					if(p+1>P&&a!=0) continue;
+					if(q+1>Q&&b!=0) continue;
+					bool flag2=1;
+					if(p+1<=P){
+						int nxt=cnt[{p+1,q}].size()+a;
+						if(p+1==P&&q==Q){
+							if(nxt!=1) {flag2=0;}
+						}
+						else {
+							if(nxt==1) flag2=0;
+						} 
+					}
+//					if(q+1<=Q){
+//						int nxt=cnt[{p,q+1}].size()+b;
+//						if(p==P&&q+1==Q){
+//							if(nxt!=1) {flag2=0;}
+//						}				
+//					}
+					if(flag2){
+						ansa=a;
+						ansb=b;
+						break;
+					}
+				}
+				if(ansa==-114514){
+					flag=0;
+					break;
+				}
+				for(int i=1;i<=ansa;i++){
+					int i1=cnt[{p,q}].back();
+					cnt[{p,q}].pop_back();
+					int i2=cnt[{p,q}].back();
+					cnt[{p,q}].pop_back();
+					ans.push_back({2,{min(i1,i2),max(i1,i2)}});
+					cnt[{p+1,q}].push_back(min(i1,i2));
+				}
+				for(int i=1;i<=ansb;i++){
+					int i1=cnt[{p,q}].back();
+					cnt[{p,q}].pop_back();
+					int i2=cnt[{p,q}].back();
+					cnt[{p,q}].pop_back();
+					int i3=cnt[{p,q}].back();
+					cnt[{p,q}].pop_back();
+					ans.push_back({3,{min(i1,min(i2,i3)),i1+i2+i3-min(i1,min(i2,i3))-max(i1,max(i2,i3)),max(i1,max(i2,i3))}});
+					cnt[{p,q+1}].push_back(min(i1,min(i2,i3)));
+				}
+			} 
+		}
+		if(!flag) 
+			cout<<"No"<<endl;
+		else{
+			cout<<"Yes"<<endl;
+			cout<<ans.size()<<endl;
+			for(auto v:ans){
+				cout<<v.s;
+				for(auto i:v.id)
+					cout<<" "<<i;
+				cout<<endl;
+			} 
+		} 
+	} 
+	return 0;
+}

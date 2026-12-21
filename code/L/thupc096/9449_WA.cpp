@@ -1,0 +1,154 @@
+#include<bits/stdc++.h>
+using namespace std;
+#define int long long
+#define double long double
+#define endl '\n'
+mt19937_64 rnd(chrono::system_clock::now().time_since_epoch().count());
+const int mod=1000000007;
+int res;
+int cas,n,k,a[2009],dis[2009][2009],tp[2009],pw2[2009],inv[2009],sid[2009];
+int b[2009],m,ca[2009],dc[2009][2009];
+int upk[2009];
+vector<int> g[2009];
+vector<int> ads[2009];
+int qpow(int a,int b,int res=1){
+	while(b){if(b&1)res=res*a%mod;a=a*a%mod;b>>=1;}
+	return res;
+}
+void dfs(int u,int f,int d,int p){
+	dis[u][p]=dis[p][u]=d;
+	for(int v:g[u])if(v!=f)dfs(v,u,d+1,p);
+}
+void dfs2(int u,int f){
+	tp[u]+=tp[f];
+	for(int v:g[u])if(v!=f)dfs2(v,u);
+}
+int stk[2009],ttop;
+void rd1(int u,int f,int p){
+	stk[++ttop]=u;
+	if(ttop>k/2)upk[u]=stk[ttop-k/2+1];
+	else upk[u]=0;
+	if(upk[u]&&dc[ca[u]][dis[u][p]-k/2])
+		ads[upk[u]].push_back(dc[ca[u]][dis[u][p]-k/2]);
+	for(int i=0;i<(int)g[u].size();i++)if(g[u][i]!=f)sid[g[u][i]]=i;
+	for(int v:g[u])if(v!=f)rd1(v,u,p);
+	ttop--;
+}
+int cur[2009],c2[2009],tmp[2009],tot[2009],vis[2009],top;
+void dfs3(int u,int f,int p){
+	top++;
+	for(int v:g[u])if(v!=f){
+		for(int x:ads[v]){
+			if(vis[x]!=top)c2[x]=0;
+			c2[x]++;
+			vis[x]=top;
+		}
+	}
+	top++;
+	for(int v:g[u])if(v!=f){
+		for(int x:ads[v]){
+			if(vis[x]!=top){
+				if(u!=p)(res+=cur[x]*(pw2[c2[x]]-1))%=mod;
+				else (res+=pw2[c2[x]]-1-c2[x])%=mod;
+			}
+			vis[x]=top;
+		}
+	}
+	// if(u==2&&p==2){
+		// for(int i=1;i<=m;i++)cout<<c2[i]<<' ';cout<<endl;
+	// }
+	if(u==p)for(int i=1;i<=n;i++)cur[i]=0;
+	for(int v:g[u])if(v!=f){
+		for(int x:ads[v]){
+			if(u==p)cur[x]=((cur[x]+1)*inv[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*inv[tmp[x]])%mod;
+			tmp[x]++;
+			if(u==p)cur[x]=((cur[x]+1)*pw2[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*pw2[tmp[x]])%mod;
+		}
+	}
+	for(int v:g[u])if(v!=f){
+		for(int x:ads[v]){
+			if(u==p)cur[x]=((cur[x]+1)*inv[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*inv[tmp[x]])%mod;
+			tmp[x]--;
+			if(u==p)cur[x]=((cur[x]+1)*pw2[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*pw2[tmp[x]])%mod;
+		}
+		dfs3(v,u,p);
+		for(int x:ads[v]){
+			if(u==p)cur[x]=((cur[x]+1)*inv[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*inv[tmp[x]])%mod;
+			tmp[x]++;
+			if(u==p)cur[x]=((cur[x]+1)*pw2[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*pw2[tmp[x]])%mod;
+		}
+	}
+	for(int v:g[u])if(v!=f){
+		for(int x:ads[v]){
+			if(u==p)cur[x]=((cur[x]+1)*inv[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*inv[tmp[x]])%mod;
+			tmp[x]--;
+			if(u==p)cur[x]=((cur[x]+1)*pw2[tmp[x]]+mod-1)%mod;
+			else cur[x]=(cur[x]*pw2[tmp[x]])%mod;
+		}
+	}
+	for(int v:g[u])if(v!=f)
+		for(int x:ads[v])tmp[x]=0;
+	if(u==p)for(int i=1;i<=n;i++)cur[i]=1;
+}
+signed main(){
+	ios::sync_with_stdio(0);
+	cin.tie(0);cout.tie(0);
+	pw2[0]=1;for(int i=1;i<=2000;i++)pw2[i]=pw2[i-1]*2%mod;
+	for(int i=0;i<=2000;i++)inv[i]=qpow(qpow(2,i),mod-2);
+	cin>>cas;
+	while(cas--){
+		cin>>n>>k;
+		for(int i=1;i<=n;i++)g[i].clear();
+		for(int i=1;i<n;i++){
+			int u,v;cin>>u>>v;
+			g[u].push_back(v);
+			g[v].push_back(u);
+		}
+		for(int i=1;i<=n;i++)dfs(i,0,0,i);
+		for(int i=1;i<=n;i++)cin>>a[i];
+		res=n;
+		if(k>0){
+			for(int i=1;i<=n;i++)
+				for(int j=i+1;j<=n;j++)
+					if(dis[i][j]+k==abs(a[i]-a[j]))res++;
+		}else if(!k){
+			for(int i=1;i<=n;i++){
+				for(int j=1;j<=n;j++)
+					tp[j]=(i!=j&&dis[i][j]==a[i]-a[j]);
+				dfs2(i,0);
+				for(int j=1;j<=n;j++)if(tp[j])
+					(res+=pw2[tp[j]-1])%=mod;
+			}
+		}else{
+			m=0;
+			for(int i=1;i<=n;i++)b[++m]=a[i];
+			sort(b+1,b+1+m);
+			m=unique(b+1,b+1+m)-b-1;
+			for(int i=1;i<=n;i++)
+				ca[i]=lower_bound(b+1,b+1+m,a[i])-b;
+			for(int i=1;i<=n;i++)
+				for(int j=0,id=i;j<=n;j++){
+					if(id>1&&b[id-1]==b[i]-j)id--;
+					if(b[id]==b[i]-j)dc[i][j]=id;
+					else dc[i][j]=0;
+				}
+			k=-k;
+			for(int i=1;i<=n;i++)cur[i]=1;
+			for(int i=1;i<=n;i++){
+				for(int j=1;j<=n;j++)ads[j].clear();
+				rd1(i,0,i);
+				dfs3(i,0,i);
+			}
+		}
+		cout<<res<<endl;
+	}
+	return 0;
+}
+

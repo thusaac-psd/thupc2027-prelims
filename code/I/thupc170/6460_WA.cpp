@@ -1,0 +1,37 @@
+#include<bits/stdc++.h>
+using namespace std;
+struct Node{
+    int x,y;
+}a[4],b[4];
+Node rev(Node u,Node X,Node Y){
+    return Node{X.x+Y.x-u.x,X.y+Y.y-u.y};
+}
+long double slope(Node u,Node v){
+    return 1.0*(u.y-v.y)/(u.x-v.x);
+}
+bool chk(Node u,Node v,Node X,Node Y){
+    Node r=rev(u,X,Y);
+    long double k=slope(u,r);
+    long double b=fabs((Y.y-k*Y.x)-(X.y-k*X.x))*1.5;
+    long double dt=fabs((v.y-k*v.x)-(u.y-k*u.x));
+    int div=int(dt/b+0.5);
+    return b*div==dt;
+}
+bool check(Node u,Node v,Node X,Node Y){
+    Node nx=rev(X,u,Y);
+    return chk(u,v,X,Y)&chk(u,v,nx,Y);
+}
+int main(){
+    int T; scanf("%d",&T);
+    while(T--){
+        for(int i=1;i<=3;i++) scanf("%d%d",&a[i].x,&a[i].y);
+        for(int i=1;i<=3;i++) scanf("%d%d",&b[i].x,&b[i].y);
+        bool ans=1;
+        ans&=check(a[1],b[1],a[2],a[3]);
+        ans&=check(a[2],b[2],a[1],a[3]);
+        ans&=check(a[3],b[3],a[1],a[2]);
+        if(ans) puts("Yes");
+        else puts("No");
+    }
+    return 0;
+}

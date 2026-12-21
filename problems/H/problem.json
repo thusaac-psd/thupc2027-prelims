@@ -1,0 +1,124 @@
+{
+ "label": "H",
+ "title": "纸笔王国",
+ "time_limit_ms": 3000,
+ "memory_limit_kb": 1048576,
+ "problem_type": "batch",
+ "checker_format": "tokens",
+ "languages": {
+  "cpp": [
+   "solution.cpp"
+  ],
+  "java": [
+   "Main.java"
+  ],
+  "python3": [
+   "solution.py"
+  ]
+ },
+ "compilation": {
+  "cpp": {
+   "flags": [
+    "-O2",
+    "-std=c++17"
+   ],
+   "compiler": "/usr/bin/g++"
+  }
+ },
+ "num_tests": 10,
+ "total_score": 100.0,
+ "tests": [
+  {
+   "file": "01",
+   "label": "1",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 798,
+   "output_bytes": 52
+  },
+  {
+   "file": "02",
+   "label": "2",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 3446,
+   "output_bytes": 303
+  },
+  {
+   "file": "03",
+   "label": "3",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 642866,
+   "output_bytes": 300000
+  },
+  {
+   "file": "04",
+   "label": "4",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 54777794,
+   "output_bytes": 18
+  },
+  {
+   "file": "05",
+   "label": "5",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 40611124,
+   "output_bytes": 12
+  },
+  {
+   "file": "06",
+   "label": "6",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 51499848,
+   "output_bytes": 13
+  },
+  {
+   "file": "07",
+   "label": "7",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 53666690,
+   "output_bytes": 18
+  },
+  {
+   "file": "08",
+   "label": "8",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 53777794,
+   "output_bytes": 12
+  },
+  {
+   "file": "09",
+   "label": "9",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 6290779,
+   "output_bytes": 44
+  },
+  {
+   "file": "10",
+   "label": "sample1",
+   "score": 10.0,
+   "is_sample": true,
+   "description": null,
+   "input_bytes": 199,
+   "output_bytes": 30
+  }
+ ],
+ "files": [],
+ "statement_content_as_stored": "本题题面请见比赛附件中的 PDF 文件（day1_encrypted.pdf），请在比赛主页的「附件」处下载。\r\n\r\nPDF 密码为 `20261213#Memorable.Trust!`。"
+}

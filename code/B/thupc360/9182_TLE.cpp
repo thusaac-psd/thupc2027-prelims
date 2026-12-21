@@ -1,0 +1,103 @@
+#include<bits/stdc++.h>
+#define p 10000000000000061ll
+#define base 131ll
+#define M 15000009
+#define SZ 30000009
+#define ll long long
+#define N 150009
+#define pb push_back
+using namespace std;
+bool Mbe;
+int n,tot;
+string s[N];
+vector<int> f[N],g[N];
+ll pw[M];
+int id[M],di[N],l[N+M],r[N+M];
+//https://www.cnblogs.com/chang-room/p/15365153.html
+struct Hash_Table {
+	ll ky[SZ];
+	int ne[SZ],h[SZ],idx;
+	void insert(ll u){
+		int c = u % SZ;
+		for (int i = h[c]; i;i = ne[i])
+			if (ky[i] == u) return;
+		++tot;
+		ne[++idx] = h[c], h[c] = idx, ky[idx] = u;
+	}
+	int operator [] (ll u) {
+		int c = u % SZ;
+		for (int i = h[c]; i;i = ne[i])
+			if (ky[i] == u) return n+i;
+		return -1;
+	}
+} ID;
+bitset<N+M> vis;
+int cnt,lim;
+void upd(int x){
+	if(x<=n){
+		if(!vis[x]){
+			++cnt;vis[x]=1;
+			for(int i=lim-1;i<s[x].size();i++){
+				int y=g[x][i];
+				if(y>0&&!vis[y])upd(y);
+			}
+		}
+		else if(s[x].size()>=lim){
+			int y=g[x][lim-1];
+			if(y>0&&!vis[y])upd(y);
+		}
+	}
+	else{
+		vis[x]=1;
+		for(int y=r[x-1]+1;y<=r[x];y++)if(!vis[id[y]])upd(id[y]);
+	}
+}
+int work(bool flag){
+	if(flag)for(int i=1;i<=n;i++)f[i].swap(g[i]);
+	memset(r,0,sizeof(r));vis.reset();
+	for(int i=1;i<=n;i++){
+		for(int x:f[i])if(x>0)r[x]++;
+	}
+	for(int i=n+1;i<=tot;i++)l[i]=r[i-1]+1,r[i]+=r[i-1];
+	for(int i=1;i<=n;i++){
+		for(int x:f[i])if(x>0)id[l[x]]=i,++l[x];
+	}
+	vis[1]=cnt=1;
+	for(int _=s[di[1]].size();_;--_){
+		lim=_;
+		for(int t=1;t<=n;t++){
+			int i=di[t];
+			if(s[i].size()<_)break;
+			if(vis[i])upd(i);
+		}
+		if(cnt==n)return _;
+	}
+	return 0;
+}
+int main(){
+	ios::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+	cin>>n;tot=n;
+	for(int i=1;i<=n;i++)cin>>s[i],di[i]=i;
+	sort(di+1,di+n+1,[](int x,int y){return s[x].size()>s[y].size();});
+	for(int i=1;i<=n;i++){
+		int m=s[i].size();
+		ll t=0;f[i].resize(m);
+		for(int j=0;j<m;j++){
+			t=(t*base+s[i][j])%p;
+			ID.insert(t);f[i][j]=ID[t];
+		}
+	}
+	pw[0]=1;for(int i=1;i<M;i++)pw[i]=pw[i-1]*base%p;
+	for(int i=1;i<=n;i++){
+		int m=s[i].size();
+		ll t=0;g[i].resize(m);
+		for(int j=0;j<m;j++){
+			t=(t+pw[j]*s[i][m-j-1])%p;
+			g[i][j]=ID[t];
+		}
+		id[i]=i;
+	}
+	int ans=work(0);
+	if(ans)ans=min(ans,work(1));
+	cout<<ans<<"\n";return 0;
+}

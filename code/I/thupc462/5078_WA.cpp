@@ -1,0 +1,66 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+const double eps = 1e-6;
+
+struct vec {
+  double x, y;
+  vec(double x = 0, double y = 0) : x(x), y(y) {}
+
+  vec operator + (const vec &p) const { return vec(x + p.x, y + p.y); }
+  vec operator - (const vec &p) const { return vec(x - p.x, y - p.y); }
+  vec operator * (double k) const { return vec(x * k, y * k); }
+  vec operator / (double k) const { return vec(x / k, y / k); }
+
+  double dot(const vec &p) const { return x * p.x + y * p.y; }
+  double cross(const vec &p) const { return x * p.y - y * p.x; }
+  double len() const { return hypot(x, y); }
+  double len2() const { return x * x + y * y; }
+  double dist(const vec &p) const { return (*this - p).len(); }
+  double arg() const { return atan2(y, x); }
+
+  vec rotate(double rad) const {
+    return vec(x * cos(rad) + y * sin(rad),
+      -x * sin(rad) + y * cos(rad));
+  }
+
+
+  bool operator < (const vec &p) const {
+    if (fabs(x - p.x) > eps) return x < p.x;
+    if (fabs(y - p.y) > eps) return y < p.y;
+    return false;
+  }
+
+  bool operator == (const vec &p) const {
+    return fabs(x - p.x) < eps && fabs(y - p.y) < eps;
+  }
+
+  bool operator != (const vec &p) const {
+    return !(*this == p);
+  }
+};
+
+void solve() {
+  array<vec, 3> p, q;
+  for (auto &[x, y] : p) cin >> x >> y;
+  for (auto &[x, y] : q) cin >> x >> y;
+
+  vec v1 = p[1] - p[0], v2 = p[2] - p[0];
+  double det = v1.cross(v2);
+  for (int i = 0; auto cur : q) {
+    vec d = cur - p[0];
+    double A = d.cross(v2) / det, B = v1.cross(d) / det;
+    int a = round(d.cross(v2) / det), b = round(v1.cross(d) / det);
+    if (abs(A - a) > eps || abs(B - b) > eps) return cout << "No" << endl, void();
+    int col = ((a + 2 * b) % 3 + 3) % 3;
+    if (col != i++) return cout << "No" << endl, void();
+  }
+  cout << "Yes" << endl;
+  return ;
+}
+
+signed main() {
+  ios::sync_with_stdio(0), cin.tie(0);
+  int T; cin >> T; while (T--) solve();
+  return 0;
+}

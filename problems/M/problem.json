@@ -1,0 +1,46 @@
+{
+ "label": "M",
+ "title": "视觉",
+ "time_limit_ms": 1000,
+ "memory_limit_kb": 1048576,
+ "problem_type": "batch",
+ "checker_format": "testlib",
+ "languages": {
+  "cpp": [
+   "solution.cpp"
+  ],
+  "java": [
+   "Main.java"
+  ],
+  "python3": [
+   "solution.py"
+  ]
+ },
+ "compilation": {
+  "cpp": {
+   "flags": [
+    "-O2",
+    "-std=c++17"
+   ],
+   "compiler": "/usr/bin/g++"
+  }
+ },
+ "num_tests": 1,
+ "total_score": 0.0,
+ "tests": [
+  {
+   "file": "01",
+   "label": "1",
+   "score": 0.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 251,
+   "output_bytes": 0
+  }
+ ],
+ "files": [
+  "checker/testlib.h",
+  "checker/chk.cpp"
+ ],
+ "statement_content_as_stored": "```\r\n.#_.,@.,_.@,`_.`,^.,_.`,_.^__,_.^,_.`,_.,\r\nM_G,Q,W,`_._.`_._,`,`_._,`,``',`.,`_._,`.\r\nD`'R.*#_.`#,`.R,E9K.`O,DWQ.`.8OW_.`B,#@Q`\r\nW_.`,`D,`.Q,_.'5.`',`_W.`',`6._,@,`_8.`'_\r\nQ`'_.*#.*_S_.`*K,._.*'4,._.*K`,'D.*'Q,._.\r\nM_.`,`Q_.`M.*_`S.^,_.`S.^,_.`GME.`.`G._,^\r\n```"
+}

@@ -1,0 +1,133 @@
+{
+ "label": "I",
+ "title": "公式化 ARC 练习题",
+ "time_limit_ms": 2000,
+ "memory_limit_kb": 1048576,
+ "problem_type": "batch",
+ "checker_format": "tokens-case-insensitive",
+ "languages": {
+  "cpp": [
+   "solution.cpp"
+  ],
+  "java": [
+   "Main.java"
+  ],
+  "python3": [
+   "solution.py"
+  ]
+ },
+ "compilation": {
+  "cpp": {
+   "flags": [
+    "-O2",
+    "-std=c++17"
+   ],
+   "compiler": "/usr/bin/g++"
+  }
+ },
+ "num_tests": 11,
+ "total_score": 100.0,
+ "tests": [
+  {
+   "file": "01",
+   "label": "1",
+   "score": 10.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 138192,
+   "output_bytes": 19087
+  },
+  {
+   "file": "02",
+   "label": "2",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 75038,
+   "output_bytes": 10260
+  },
+  {
+   "file": "03",
+   "label": "3",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 5193696,
+   "output_bytes": 417090
+  },
+  {
+   "file": "04",
+   "label": "4",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 5686589,
+   "output_bytes": 450101
+  },
+  {
+   "file": "05",
+   "label": "5",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13200933,
+   "output_bytes": 428935
+  },
+  {
+   "file": "06",
+   "label": "6",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12597085,
+   "output_bytes": 417692
+  },
+  {
+   "file": "07",
+   "label": "7",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 7700047,
+   "output_bytes": 433279
+  },
+  {
+   "file": "08",
+   "label": "8",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12460945,
+   "output_bytes": 425000
+  },
+  {
+   "file": "09",
+   "label": "9",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12663583,
+   "output_bytes": 406224
+  },
+  {
+   "file": "10",
+   "label": "10",
+   "score": 9.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 3107950,
+   "output_bytes": 437714
+  },
+  {
+   "file": "11",
+   "label": "sample1",
+   "score": 9.0,
+   "is_sample": true,
+   "description": null,
+   "input_bytes": 185,
+   "output_bytes": 32
+  }
+ ],
+ "files": [],
+ "statement_content_as_stored": "本题题面请见比赛附件中的 PDF 文件（day1_encrypted.pdf），请在比赛主页的「附件」处下载。\r\n\r\nPDF 密码为 `20261213#Memorable.Trust!`。"
+}

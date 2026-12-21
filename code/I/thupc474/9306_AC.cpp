@@ -1,0 +1,58 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+int T;
+struct node{
+	int x,y;
+	node operator-(const node&b){
+		return {x-b.x,y-b.y};
+	}
+	node operator+(const node&b){
+		return {x+b.x,y+b.y}; 
+	}
+	bool operator==(const node&b){
+		return x==b.x&&y==b.y;
+	}
+	bool operator!=(const node&b){
+		return x!=b.x||y!=b.y;
+	}
+}a,b,c,A,B,C,v1,v2,V1,V2;
+node operator*(const int&k,const node&x){
+	return {k*x.x,k*x.y};
+}
+void chk(){
+	if(A-a!=B-b||A-a!=C-c){
+		B={A.x+C.x-B.x,A.y+C.y-B.y};
+		C={A.x+B.x-C.x,A.y+B.y-C.y};
+	}
+}
+void sol(){
+	cin>>a.x>>a.y>>b.x>>b.y>>c.x>>c.y;
+	cin>>A.x>>A.y>>B.x>>B.y>>C.x>>C.y;
+	v1=b-a,v2=c-a;
+	chk(),chk(),chk();
+	if(A-a!=B-b||A-a!=C-c){
+		A={B.x+C.x-A.x,B.y+C.y-A.y};
+		chk(),chk(),chk();
+	}
+	if(A-a!=B-b||A-a!=C-c){
+		cout<<"No\n";return;
+	}
+	node v=A-a;int x,y;
+	int p=v.x*v2.y-v.y*v2.x,q=v1.x*v2.y-v1.y*v2.x;
+	if(p%q==0)x=p/q;
+	else{cout<<"No\n";return;}
+	p=v.x*v1.y-v.y*v1.x,q=-q;
+	if(p%q==0)y=p/q;
+	else{cout<<"No\n";return;}
+	if(x*v1+y*v2!=v){
+		cout<<"No\n";return;
+	}
+	if((x-y)%3==0)cout<<"Yes\n";
+	else cout<<"No\n";
+}
+signed main(){
+	cin>>T;
+	while(T--)sol();
+	return 0;
+}

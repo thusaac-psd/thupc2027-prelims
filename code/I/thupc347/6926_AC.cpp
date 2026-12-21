@@ -1,0 +1,59 @@
+#include <bits/stdc++.h>
+typedef __int128 ll;
+using std::min; using std::max;
+#define rd() read<ll>()
+#define lowbit(x) -x & x
+#define E(i, l, r) for (ll i = l; i <= r; ++ i)
+template <typename T> inline T read() {
+  T x = 0; bool f = 0; char c = getchar();
+  while (c < '0' || c > '9') {if (c == '-') f = 1; c = getchar();}
+  while (c >= '0' & c <= '9') x = (x << 3) + (x << 1) + (c ^ 48), c = getchar();
+  return f ? -x : x;
+}
+template <typename T> void write(T x) {
+  if (x < 0) putchar('-'), x = -x;
+  if (x / 10) write(x / 10); putchar((x % 10) ^ 48);
+}
+namespace pigeon {
+  ll x1, y1, x2, y2, x3, y3;
+  ll u1, v1, u2, v2, u3, v3;
+  bool check() {
+    ll dx = x1 - u1, dy = y1 - v1;
+    if (dx != x2 - u2 || dy != y2 - v2) return 0;
+    if (dx != x3 - u3 || dy != y3 - v3) return 0;
+    ll a = x1 - x2, b = x1 - x3, c = y1 - y2, d = y1 - y3;
+    if (a * d == b * c) {
+      if (dy * a - dx * c == 0) return 1;
+      return 0;
+    }
+    if ((dy * a - dx * c) % (a * d - b * c)) return 0;
+    ll y = (dy * a - dx * c) / (a * d - b * c);
+    if (a == 0 && (dy - d * y) % c) return 0;
+    if (a != 0 && (dx - b * y) % a) return 0;
+    ll x = a != 0 ? (dx - b * y) / a : (dy - d * y) / c;
+    return (x - y) % 3 == 0;
+  }
+  void tran1() {x1 = x2 + x3 - x1; y1 = y2 + y3 - y1;}
+  void tran2() {x2 = x1 + x3 - x2; y2 = y1 + y3 - y2;}
+  void tran3() {x3 = x1 + x2 - x3; y3 = y1 + y2 - y3;}
+  void Main() {
+    x1 = rd(); y1 = rd();
+    x2 = rd(); y2 = rd();
+    x3 = rd(); y3 = rd();
+    u1 = rd(); v1 = rd();
+    u2 = rd(); v2 = rd();
+    u3 = rd(); v3 = rd();
+    if (check()) {printf("Yes\n"); return;}
+    tran1(); if (check()) {printf("Yes\n"); return;}
+    tran2(); if (check()) {printf("Yes\n"); return;}
+    tran3(); if (check()) {printf("Yes\n"); return;}
+    tran1(); if (check()) {printf("Yes\n"); return;}
+    tran2(); if (check()) {printf("Yes\n"); return;}
+    printf("No\n");
+  }
+}
+int main() {
+  int T = rd();
+  while (T --) pigeon::Main();
+  return 0;
+}

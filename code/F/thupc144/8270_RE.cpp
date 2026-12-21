@@ -1,0 +1,145 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+#define int long long
+#define MAXN 200005
+
+int n,a[MAXN],tmp[60];
+vector<int> grid[60][50];
+
+struct node{ int c,i,j,k; };
+vector<node> Ans;
+
+int res = 0,max2 = 0,max3 = 0;
+
+inline void clear(){
+	for( int i = 0 ; i < 60 ; i ++ )
+		for( int j = 0 ; j < 50 ; j ++ ) grid[i][j].clear();
+	Ans.clear();
+	res = 0;
+}
+
+inline void Sett( int i , int k , int j ){
+		// cerr << "任务，填满 (" << i << " " << j << ")\n";
+		// for( int t = k ; t < j ; t ++ ){
+			// cerr << "(" << i << "," << t << ")的任务是" << tmp[t] << "\n"; 
+		// }
+	for( int t = k , now = 0 ; t < j ; t ++ ){
+		vector<int> &G2 = grid[i][t];
+		// cerr << G2.size() << "adasad\n";
+		//左边过来 now 个
+		for( int jj = 1 ; jj <= ( now + tmp[t] ) / 2 ; jj ++ ){
+			vector<int> X;
+			X.emplace_back( G2.back() ); G2.pop_back();
+			X.emplace_back( G2.back() ); G2.pop_back();
+			sort( X.begin() , X.end() );
+			Ans.emplace_back( node{ 2 , X[0] , X[1] , 0 } );
+			res ++;
+			grid[i][t + 1].emplace_back( X[0] );
+			// for( int i = 0 ; i <= max3 ; i ++ )
+				// for( int j = 0 ; j <= max2 ; j ++ ) cerr << i << " " << j << " " << grid[i][j].size() << "\n";
+			// cerr << now << " " << grid[i][t + 1].size() << "\n";
+		}
+		now = ( now + tmp[t] ) / 2;
+	}
+	// cerr << res << "\n";
+}
+
+inline void solve(){
+	scanf("%lld",&n);
+	int p = -1,S = 0,flg = 0;
+	max2 = max3 = 0;
+	for( int i = 1 ; i <= n ; i ++ ){
+		scanf("%lld",&a[i]);
+		S += a[i];
+		int tmp = a[i],c2 = 0,c3 = 0;
+		//除去 2 3 得相同
+		while( tmp % 2 == 0 ) tmp /= 2,c2 ++;
+		while( tmp % 3 == 0 ) tmp /= 3,c3 ++;
+		if( p == -1 ) p = tmp;
+		else{
+			if( tmp != p ){
+				flg = 1;
+				return;
+			}
+		}
+		grid[c3][c2].emplace_back( i );
+		// cerr << c2 << "  " << c3 << "\n";
+	}
+	if( flg ){
+		puts("No");
+		clear();
+	}
+	while( S % 3 == 0 ) max3 ++,S /= 3;
+	while( S % 2 == 0 ) max2 ++,S /= 2;
+	// cerr << "?" << max3 << " " << max2 << "\n";
+	// for( int i = 0 ; i <= max3 ; i ++ )
+		// for( int j = 0 ; j <= max2 ; j ++ ) cerr << i << " " << j << " " << grid[i][j].size() << "\n";
+	for( int i = 0 ; i <= max3 ; i ++ ){
+		for( int j = max2 ; j >= 0 ; j -- ){
+			vector<int> &G = grid[i][j];
+			if( !G.size() ) continue;
+			if( G.size() % 3 ){
+				int p = 3 - G.size() % 3;
+				// cerr << i << " " << j << "!\n";
+				//先算出来每个位置分多少个到右边
+				bool f = 0;
+				for( int k = j - 1 ; k >= 0 ; k -- ){
+					p *= 2;
+					if( p <= grid[i][k].size() ){
+						tmp[k] = p;
+						f = 1;
+						Sett( i , k , j );	
+					}
+					else{
+						tmp[k] = grid[i][k].size();
+						p -= tmp[k];
+					}
+				}
+				if( !f ){
+					if( i == max3 ){
+						//从左往右合
+						// cerr << "asd\n";
+						Sett( i , 0 , j );
+						// cerr << "asdf" << res << " " << grid[i][j].size() << "\n";
+						if( res == n - 2 && (int)grid[i][j].size() == 2 ){
+							vector<int> &G2 = grid[i][j];
+							vector<int> X;
+							X.emplace_back( G2.back() ); G2.pop_back();
+							X.emplace_back( G2.back() ); G2.pop_back();
+							sort( X.begin() , X.end() );
+							Ans.emplace_back( node{ 2 , X[0] , X[1] , 0 } );
+							res ++;
+						}
+					}
+					else{
+						puts("No"); clear(); return; }
+				}
+			}
+			while( G.size() >= 3 ){
+				vector<int> X;
+				X.emplace_back( G.back() ); G.pop_back();
+				X.emplace_back( G.back() ); G.pop_back();
+				X.emplace_back( G.back() ); G.pop_back();
+				sort( X.begin() , X.end() );
+				Ans.emplace_back( node{ 3 , X[0] , X[1] , X[2] } );
+				grid[i + 1][j].emplace_back( X[0] );
+				res += 2;
+			}
+		}
+	}
+	if( res != n - 1 ){ puts("No"); clear(); return; }
+	puts("Yes");
+	printf("%lld\n",Ans.size());
+	for( node N : Ans ){
+		if( N.c == 2 ) printf("%lld %lld %lld\n",N.c,N.i,N.j);
+		else printf("%lld %lld %lld %lld\n",N.c,N.i,N.j,N.k);
+	}
+	clear();
+}
+
+signed main(){
+	int t; scanf("%lld",&t);
+	while( t -- ) solve();
+	return 0;
+}

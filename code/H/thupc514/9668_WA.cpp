@@ -1,0 +1,234 @@
+#include <bits/stdc++.h>
+#include <ostream>
+#define int long long
+using namespace std;
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+#pragma GCC target("sse,sse2,sse3,ssse3,sse4,popcnt,abm,mmx,avx,avx2,tune=native")
+using ll = long long;
+using ull = unsigned long long;
+using u32 = unsigned int;
+using i64 = long long;
+using u64 = unsigned long long;
+using i128 = __int128_t;
+using u128 = __uint128_t;
+using ld = long double;
+using pii = pair<int, int>;
+using pll = pair<ll, ll>;
+using vi = vector<int>;
+using vll = vector<ll>;
+using vvi = vector<vector<int>>;
+using vvll = vector<vector<ll>>;
+
+template <class T>
+using pq = priority_queue<T>;
+template <class T>
+using pqg = priority_queue<T, vector<T>, greater<T>>;
+
+ostream &operator<<(ostream &os, i128 x) {
+    if (x == 0)
+        return os << '0';
+    u128 v = (u128)x;
+    if (x < 0)
+        os << '-', v = -v;
+    string s;
+    for (; v > 0; v /= 10)
+        s.push_back((char)('0' + v % 10));
+    reverse(s.begin(), s.end());
+    return os << s;
+}
+
+#ifdef LOCAL
+#define dbg(x) cerr << "[L" << __LINE__ << "] " << #x << " = " << (x) << '\n'
+#else
+#define dbg(x) ((void)0)
+#endif
+
+struct Node {
+    int w;
+    int add, neg;
+};
+/*
+1
+12
+1 0 -1 -1 1 -1 0 0 1 0 1 0
+1 2
+2 3
+3 4
+4 5
+4 6
+4 7
+3 8
+8 9
+8 10
+10 11
+10 12
+
+4
+*/
+void dfs(int u, vvi &G, vector<Node> &node, vi &a, vi &fa) {
+    priority_queue<int,vector<int>,greater<int> > add, neg;
+    int basew = 0;
+    for (auto v : G[u]) {
+        if (v == fa[u])
+            continue;
+        fa[v] = u;
+        dfs(v, G, node, a, fa);
+        int w, a, n;
+        Node uuuuu = node[v];
+        w = uuuuu.w, a = uuuuu.add, n = uuuuu.neg;
+        basew += w;
+
+        if (a != 0)
+            add.emplace(a);
+        if (n != 0)
+            neg.emplace(n);
+    }
+    if (add.empty() && neg.empty()) {
+        if (a[u] > 0) {
+            node[u].neg = a[u], node[u].w = a[u]+basew;
+        } else {
+            node[u].add = -a[u], node[u].w = -a[u]+basew;
+        }
+        return;
+    }
+    
+    int curneg = 0, curadd = 0;
+    int bias = 0;
+    if (neg.size() > 1) {
+        int cnt = neg.size();
+        while (!neg.empty() && neg.size() > 1) {
+            cnt = neg.size();
+            int n = neg.top();
+            neg.pop();
+            n -= bias;
+            bias += n;
+            int dlt = (cnt - 1) * n;
+            basew -= dlt;
+            curneg += n;
+            a[u] -= n;
+        }
+	    int x=neg.top()-bias;
+	    neg.pop();
+	    neg.emplace(x);
+    }
+    bias = 0;
+    if (add.size() > 1) {
+        int cnt = add.size();
+        while (!add.empty() && add.size() > 1) {
+            cnt = add.size();
+            int A = add.top();
+            add.pop();
+            A -= bias;
+            bias += A;
+            int dlt = (cnt - 1) * A;
+            basew -= dlt;
+            curadd += A;
+            a[u] += A;
+        }
+	    int x=add.top()-bias;
+	    add.pop();
+	    add.emplace(x);
+    }
+    if (a[u] > 0) {
+        int A = 0, n = 0;
+        if (!add.empty())
+            A = add.top();
+        if (!neg.empty())
+            n = neg.top();
+        if(a[u]>=n){
+        	curneg+=a[u];
+        	basew+=a[u]-n;
+		}
+		else if(a[u]-n+A>=0){
+			curneg+=n;
+			curadd+=n-a[u];
+		}
+		else{
+			curneg+=a[u]+A;
+			curadd+=A;
+		}
+    } else {
+        int A = 0, n = 0;
+        if (!add.empty())
+            A = add.top();
+        if (!neg.empty())
+            n = neg.top();
+        swap(A,n);
+        a[u]=-a[u];
+        swap(curneg,curadd);
+        if(a[u]>=n){
+        	curneg+=a[u];
+        	basew+=a[u]-n;
+		}
+		else if(a[u]-n+A>=0){
+			curneg+=n;
+			curadd+=n-a[u];
+		}
+		else{
+			curneg+=a[u]+A;
+			curadd+=A;
+		}
+        swap(curneg,curadd);
+    }
+    node[u].w = basew;
+    node[u].neg = curneg;
+    node[u].add = curadd;
+};
+
+/*
+1
+12
+1 0 -1 -1 1 -1 0 0 1 0 1 0
+1 2
+2 3
+3 4
+4 5
+4 6
+4 7
+3 8
+8 9
+8 10
+10 11
+10 12
+*/
+void solve() {
+    int n;
+    cin >> n;
+
+    vvi G(n + 1);
+    vector<Node> node(n + 1);
+    vi a(n + 1);
+    vi fa(n + 1);
+
+    for (int i = 1; i <= n; i++) {
+        cin >> a[i];
+    }
+
+    for (int i = 1; i < n; i++) {
+        int u, v;
+        cin >> u >> v;
+        G[u].emplace_back(v);
+        G[v].emplace_back(u);
+    }
+
+    dfs(1, G, node, a, fa);
+
+//    for (int i = 1; i <= n; i++) {
+//        cout << "Weight:" << node[i].w << " Add:" << node[i].add << " Neg:" << node[i].neg << "\n";
+//    }
+
+    cout << node[1].w << "\n";
+}
+
+signed main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int T = 1;
+    cin >> T;
+    while (T--) {
+        solve();
+    }
+    return 0;
+}

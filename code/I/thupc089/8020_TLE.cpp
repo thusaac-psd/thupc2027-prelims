@@ -1,0 +1,156 @@
+#include<bits/stdc++.h>
+using namespace std;
+typedef long long i64;
+typedef long double ld;
+typedef pair<int, int> PII;
+
+namespace IO {
+	const int BUF_SIZE = 1 << 20;
+	char inbuf [ BUF_SIZE ], outbuf [ BUF_SIZE ];
+	char *p1 = inbuf, *p2 = inbuf;
+	int outpos = 0;
+	inline char getchar ( ) {
+		if ( p1 == p2 ) {
+			p1 = inbuf, p2 = inbuf + fread ( inbuf, 1, BUF_SIZE, stdin );
+			if ( p1 == p2 ) return EOF;
+		}return *p1++;
+	}
+	template < typename T > inline T read ( ) {
+		T x = 0, f = 1;
+		char ch = getchar ( );
+		while ( ch < '0' || ch > '9' ) { if ( ch == '-' ) f = -1; ch = getchar ( ); }
+		while ( ch >= '0' && ch <= '9' ) { x = ( x << 1 ) + ( x << 3 ) + ( ch - '0' ); ch = getchar ( ); }
+		return x * f;
+	}
+	template < typename T> inline void write ( T x, char en = '\n' ) {
+		if ( outpos >= BUF_SIZE - 32 ) { fwrite ( outbuf, 1, outpos, stdout ); outpos = 0;}
+		if ( x < 0 ) { outbuf [ outpos++ ] = '-'; x = -x; }
+		char temp [ 64 ]; int len = 0;
+		do { temp [ len++ ] = x % 10 + '0'; x /= 10; } while ( x );
+		while ( len-- ) outbuf [ outpos++ ] = temp [ len ];
+		outbuf [ outpos++ ] = en;
+	}
+	inline void flush ( ) { if ( outpos ) fwrite ( outbuf, 1, outpos, stdout ); outpos = 0;}
+	inline int read_str ( char *s ) {
+		int len = 0; char ch = getchar ( );
+		while ( ch <= ' ' && ch != EOF ) ch = getchar ( );
+		while ( ch > ' ' && ch != EOF ) { s [ len++ ] = ch; ch = getchar ( ); }
+		s [ len ] = '\0';
+		return len;
+	}
+	inline void write ( const char *s, char en = '\n' ) {
+		while ( *s ) { outbuf [ outpos++ ] = *s++; if ( outpos >= BUF_SIZE - 32 ) flush ( ); }
+		outbuf [ outpos++ ] = en; if ( outpos >= BUF_SIZE - 32 ) flush ( );
+	}
+	inline int read_str ( string &s ) {
+		s = ""; char ch = getchar ( );
+		while ( ch <= ' ' && ch != EOF ) ch = getchar ( );
+		while ( ch > ' ' && ch != EOF ) { s += ch; ch = getchar ( ); }
+		return s.length ( );
+	}
+	inline void write_str ( const string &s ) {
+		for ( char c : s ) {
+			outbuf [ outpos++ ] = c;
+			if ( outpos >= BUF_SIZE - 32 ) { fwrite ( outbuf, 1, outpos, stdout ); outpos = 0; }
+		}
+	}
+}using namespace IO;
+
+i64 x [ 4 ], y [ 4 ], u [ 4 ], v [ 4 ],xx[4],yy[4]; 
+bool flag,vis[10];
+vector < pair < int , int > > vec;
+int a1,b1,a2=0,b2;
+void dfs ( int dep ) {
+	if ( x [ 3 ] - x [ 1 ] == u [ 3 ] - u [ 1 ] && y [ 3 ] - y [ 1 ] == v [ 3 ] - v [ 1 ] ) {
+		if ( x [ 3 ] - x [ 2 ] == u [ 3 ] - u [ 2 ] && y [ 3 ] - y [ 2 ] == v [ 3 ] - v [ 2 ] ) {
+			if ( x [ 2 ] - x [ 1 ] == u [ 2 ] - u [ 1 ] && y [ 2 ] - y [ 1 ] == v [ 2 ] - v [ 1 ] ) {
+				int disx=u[1]-x[1],disy=v[1]-y[1];
+                if ((a1==0&&disx==0)||disx%a1==0){
+                    int qwq=(a1==0&&disx==0)?0:disx/a1;
+                    if (((disy-b1*qwq)==0&&b2==0)||(disy-b1*qwq)%b2==0){
+                        flag=1;
+                        return ;
+                    }
+                }
+			}
+		}
+	}
+	if ( ~dep ) {
+		for ( int i = 1; i <= 3; ++i ) {
+            if (vis[i]) continue;
+			x [ i ] = x[1] + x[2] + x[3] - 2 * x [ i ];
+			y [ i ] = y[1] + y[2] + y[3] - 2 * y [ i ];
+            vis[i]=1;
+			dfs ( dep - 1 );
+            vis[i]=0;
+			x [ i ] = x[1] + x[2] + x[3] - 2 * x [ i ];
+			y [ i ] = y[1] + y[2] + y[3] - 2 * y [ i ];
+		}
+	} return;
+}
+inline int exgcd(int a,int b,int &x,int &y){
+    if (b==0){
+        x=1,y=0;
+        return a;
+    }
+    int d=exgcd(b,a%b,x,y);
+    int t=x;
+    x=y;
+    y=t-a/b*y;
+    return d;
+}
+int a[50],b[50],aa[10],bb[10],cnt;
+inline void gugugaga(){
+    int n=0;
+    for (int x=1;x<=cnt;x++){
+        for (int y=1;y<=cnt;y++){
+            a[++n]=aa[x]+aa[y];
+            b[n]=bb[x]+bb[y];
+        }
+    }
+    a1=b1=a2=b2=0;
+	int x,y;
+    if (a[1]==0) b2=b[1],a1=a[2],b1=b[2];
+    else if(a[2]==0) b2=b[2],a1=a[1],b1=b[1];
+    else a1=exgcd(a[1],a[2],x,y),b1=x*b[1]+y*b[2],b2=(a[2]/a1)*b[1]-b[2]*(a[1]/a1);
+    for (int i=3;i<=n;i++){
+        cin>>a[i]>>b[i];
+        if (a[i]==0){
+            b2=exgcd(b2,b[i],x,y);
+        }else{
+            if (a1==0) b2=exgcd(b1,b2,x,y),a1=a[i],b1=b[i];
+            else{
+                int A1=a1,A2=a[i],B1=b1,B2=b[i];
+                a1=exgcd(A1,A2,x,y),b1=x*B1+y*B2,b2=exgcd(b2,(A2/a1)*B1-B2*(A1/a1),x,y);
+            }
+        }
+    }
+}
+void gbc ( int dep ) {
+    if (dep==0){
+        aa[++cnt]=x[1]-xx[1];
+        bb[cnt]=y[1]-yy[1];
+    }
+	if ( ~dep ) {
+		for ( int i = 1; i <= 3; ++i ) {
+            if (vis[i]) continue;
+			x [ i ] = x[1] + x[2] + x[3] - 2 * x [ i ];
+			y [ i ] = y[1] + y[2] + y[3] - 2 * y [ i ];
+            vis[i]=1;
+			gbc ( dep - 1 );
+            vis[i]=0;
+			x [ i ] = x[1] + x[2] + x[3] - 2 * x [ i ];
+			y [ i ] = y[1] + y[2] + y[3] - 2 * y [ i ];
+		}
+	} return;
+}
+signed main ( ) {
+	int tt;cin>>tt;
+	while (tt--) {cnt=0;
+		for ( int i = 1; i <= 3; ++i ) xx[i]=x [ i ] = read < i64 > ( ), yy[i]=y [ i ] = read < i64 > ( );
+		for ( int i = 1; i <= 3; ++i ) u [ i ] = read < i64 > ( ), v [ i ] = read < i64 > ( );
+        gbc(3),gugugaga(),flag=0;       
+        dfs(3);puts ( flag ? "Yes" : "No" );
+	}
+	return 0;
+}

@@ -1,0 +1,145 @@
+#include<bits/stdc++.h>
+#pragma GCC optimize("Ofast,no-stack-protector")
+#pragma GCC target("sse,sse2,sse3,ssse3,sse4,popcnt,abm,mmx,avx,tune=native")
+#pragma GCC optimize("Ofast,unroll-loops")
+#pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
+using namespace std;
+namespace file_read{
+    namespace input_file_io{
+        char ib[1<<25],*ip1=ib,*ip2=ib;
+        inline char gc(){
+            return (ip1==ip2&&(ip2=(ip1=ib)+fread(ib,1,1<<24,stdin)),ip1==ip2?EOF:*ip1++);
+        }
+        inline int read(){
+            int x=0;
+            char c=gc();
+            while(c<'0'||c>'9')c=gc();
+            while(c>='0'&&c<='9'){
+                x=(x<<3)+(x<<1)+(c^'0');
+                c=gc();
+            }
+            return x;
+        }
+    };
+	using namespace input_file_io;
+};
+using namespace file_read;
+const int N=4000005;
+int n,p[N],s[N],a[N];
+int v1[1<<22],d1[1<<22],d2[1<<22],vt=0;
+const int T1=5;
+int wc[15],wh[1<<11],w1[1<<T1],w2[1<<(11-T1)];
+int a1[1<<T1][N],hd[1<<T1],nxt[N],vv1[N],vv2[N];
+struct n_t{
+	int a,b;
+};//std::vector<n_t> tt1[128];
+int t,t0;
+void dfs0(int st,int r,int z1,int z2){
+	if(st==t0){
+		r+=1<<t;
+		v1[r]=vt,d1[r]=z1,d2[r]=z2;
+		return;
+	}
+	dfs0(st+1,r,z1,z2|(1<<st));
+	dfs0(st+1,r+(1<<st)-(1<<(t-st-1)),z1|(1<<(t-st-1)),z2);
+	dfs0(st+1,r-(1<<st)+(1<<(t-st-1)),z1|(1<<st),z2);
+}
+int an[N];
+int main(){
+	int T=1;
+	while(T--){
+		n=4e6;
+		for(int i=1;i<=n;++i)p[i]=2*i,a[i]=p[i]-i;
+		for(int i=1;i<=n;++i)s[i]=s[i-1]+(p[i]==i);
+		int km=0;
+		while((1<<(km+1))<=n)++km;
+		int ans=0;
+		//0:0
+		//01:01
+		for(t=2;t<=km;++t){
+			++vt;
+			t0=t/2;
+			dfs0(0,0,0,0);
+			for(int i=0;i<t0;++i)wc[i]=(1<<i)+(i==t-i-1?0:(1<<(t-i-1)));
+			wh[0]=0;
+			for(int S=1;S<(1<<t0);++S){
+				int c=__builtin_ctz(S);
+				wh[S]=wh[S^(1<<c)]+wc[c];
+			}
+			int t1=t0/2,t2=t0-t1;
+			for(int S=0;S<(1<<t1);++S)w1[S]=wh[S];
+			for(int S=0;S<(1<<t2);++S)w2[S]=wh[S<<t1];
+			for(int S=0;S<(1<<t1);++S){
+				memset(a1[S],0,sizeof(int)*(n+1));
+			}
+			for(int S=0;S<(1<<t2);++S){
+//				tt1[S].clear();
+				hd[S]=0;
+			}
+			for(int i=1;i<=n;++i)if(a[i]!=0){
+				int r=a[i]+(1<<t);an[i]=0;
+				if(r<0||r>(2<<t)||v1[r]!=vt)continue;
+				int j=i-d1[r];
+				if(j<0)continue;
+				int S=d2[r];
+				int S2=(S>>t1),S1=(S&((1<<t1)-1));
+				nxt[i]=hd[S2];hd[S2]=i;
+				vv1[i]=j;vv2[i]=S1;
+			}else an[i]=1;
+			for(int z=0;z<t0;++z){
+				int w=wc[z];
+				#pragma GCC unroll 16
+				for(int i=w+1;i<=n;++i)an[i-w]+=an[i];
+			}
+			int aaa[60];
+			for(int S2=0;S2<(1<<t2);S2++) {
+				int cc=0;
+				for(int T=S2;;T=S2&(T-1)){
+					aaa[++cc]=w2[T];
+				//	printf("%d\n",cc);
+					if(T==0) break;
+				}
+				std::sort(aaa+1,aaa+cc+1);
+				for(int i=hd[S2];i;i=nxt[i]) {
+					int aa=vv1[i],bb=vv2[i];
+					int l=0,r=cc,mm;
+					while(l<r) {
+						mm=(l+r+1)/2;
+						if(aaa[mm]<aa) l=mm;else r=mm-1;
+					}
+					#pragma GCC unroll 16
+					for(int k2=1;k2<=l;k2++) a1[bb][aa-aaa[k2]]++;
+				}
+//					int x=j-w2[T];
+//					if(x>0)++a1[S1][x];
+				//}
+			}
+//			continue;
+
+			for(int z=t1-1;z>=0;--z){
+				int w=wc[z];
+				for(int S=(1<<z);S<(1<<(z+1));++S){
+					int S2=S^(1<<z);
+					#pragma GCC unroll 16
+					for(int i=1;i<=w-1;++i)a1[S2][i]+=a1[S][i];
+					#pragma GCC unroll 16
+					for(int i=w;i<=n;++i)a1[S2][i-w]+=a1[S][i],a1[S2][i]+=a1[S][i];
+				}
+			}
+			for(int i=1;i<=n;++i)a1[0][i]+=an[i];
+			if(t%2){
+				int w=(1<<t0);
+				for(int i=w+1;i<=n;++i){
+					a1[0][i-w]+=a1[0][i];
+				}
+			}
+			int t4=(1<<t)-1;
+			for(int i=1;i<=n-t4;++i){
+				int he=s[i-1]-s[i+t4]+a1[0][i];
+				ans=max(ans,he);
+			}
+		}
+		printf("%d\n",ans+s[n]);
+	}
+	return 0;
+}

@@ -1,0 +1,67 @@
+#include<bits/stdc++.h>
+#define int long long
+using namespace std;
+int n,m,l,r,s,tmp,tmp2;
+char ans[100010],a[100010];
+void solve(int i,char x)
+{
+	if(a[i]==x)
+	{
+		return;
+	}
+	tmp+=(a[i]==ans[i])-(x==ans[i]);
+	a[i]=x;
+}
+signed main()
+{
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0); 
+	cin>>n;
+	if(n==1)
+	{
+		cout<<1<<endl;
+		fflush(stdout);
+		return 0;
+	}
+	m=(n+1)/2;
+	cout<<m<<"\n";
+	fflush(stdout);
+	for(int i=1;i<=m;i++)
+	{
+		l=min(n,i+1);
+		r=min(n,m+i);
+		cout<<l<<" "<<r<<"\n";
+		fflush(stdout);
+	}
+	cin>>(ans+1);
+	for(int i=1;i<=m;i++)
+	{
+		a[i]='0';
+		if(a[i]!=ans[i])
+		{
+			s++;
+		}
+	} 
+	tmp=1;
+	for(int i=1;i<=n;i++)
+	{
+		if(tmp<=tmp2&&tmp<max(1ll,i-m))
+		{
+			solve(tmp,'0');
+		}
+		if(max(1ll,i-m)<=min(m,i-1ll)&&min(m,i-1ll)>tmp2)
+		{
+			solve(min(m,i-1ll),'1');
+		}
+		if(s==0)
+		{
+			cout<<i<<"\n";
+			fflush(stdout);
+			return 0;
+		}
+		tmp=max(1ll,i-m);
+		tmp2=min(m,i-1);
+	}
+	return 0;
+} 

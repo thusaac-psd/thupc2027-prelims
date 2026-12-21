@@ -1,0 +1,98 @@
+{
+ "label": "A",
+ "title": "小清新 ABC 练习题",
+ "time_limit_ms": 1000,
+ "memory_limit_kb": 1048576,
+ "problem_type": "batch",
+ "checker_format": "tokens",
+ "languages": {
+  "cpp": [
+   "solution.cpp"
+  ],
+  "java": [
+   "Main.java"
+  ],
+  "python3": [
+   "solution.py"
+  ]
+ },
+ "compilation": null,
+ "num_tests": 8,
+ "total_score": 100.0,
+ "tests": [
+  {
+   "file": "01",
+   "label": "1",
+   "score": 13.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 91,
+   "output_bytes": 12
+  },
+  {
+   "file": "02",
+   "label": "2",
+   "score": 13.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 27,
+   "output_bytes": 3
+  },
+  {
+   "file": "03",
+   "label": "3",
+   "score": 13.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 35,
+   "output_bytes": 3
+  },
+  {
+   "file": "04",
+   "label": "4",
+   "score": 13.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 600008,
+   "output_bytes": 100002
+  },
+  {
+   "file": "05",
+   "label": "5",
+   "score": 12.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 2000007,
+   "output_bytes": 3
+  },
+  {
+   "file": "06",
+   "label": "6",
+   "score": 12.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 1920184,
+   "output_bytes": 14
+  },
+  {
+   "file": "07",
+   "label": "7",
+   "score": 12.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 1579161,
+   "output_bytes": 707
+  },
+  {
+   "file": "08",
+   "label": "sample1",
+   "score": 12.0,
+   "is_sample": true,
+   "description": null,
+   "input_bytes": 94,
+   "output_bytes": 12
+  }
+ ],
+ "files": [],
+ "statement_content_as_stored": "本题题面请见比赛附件中的 PDF 文件（day1_encrypted.pdf），请在比赛主页的「附件」处下载。\r\n\r\nPDF 密码为 `20261213#Memorable.Trust!`。"
+}

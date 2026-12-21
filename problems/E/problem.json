@@ -1,0 +1,264 @@
+{
+ "label": "E",
+ "title": "不完整的那个一",
+ "time_limit_ms": 1000,
+ "memory_limit_kb": 1048576,
+ "problem_type": "communication",
+ "checker_format": "lines",
+ "languages": {
+  "cpp": [
+   "solution.cpp"
+  ],
+  "java": [
+   "Main.java"
+  ],
+  "python3": [
+   "solution.py"
+  ]
+ },
+ "compilation": {
+  "cpp": {
+   "flags": [
+    "-O2",
+    "-std=c++17"
+   ],
+   "compiler": "/usr/bin/g++"
+  }
+ },
+ "num_tests": 25,
+ "total_score": 100.0,
+ "tests": [
+  {
+   "file": "01",
+   "label": "1",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 4,
+   "output_bytes": 2
+  },
+  {
+   "file": "02",
+   "label": "2",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 4,
+   "output_bytes": 2
+  },
+  {
+   "file": "03",
+   "label": "3",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 4,
+   "output_bytes": 2
+  },
+  {
+   "file": "04",
+   "label": "4",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 4,
+   "output_bytes": 2
+  },
+  {
+   "file": "05",
+   "label": "5",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 4,
+   "output_bytes": 2
+  },
+  {
+   "file": "06",
+   "label": "6",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 8,
+   "output_bytes": 2
+  },
+  {
+   "file": "07",
+   "label": "7",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 8,
+   "output_bytes": 2
+  },
+  {
+   "file": "08",
+   "label": "8",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "09",
+   "label": "9",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "10",
+   "label": "10",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "11",
+   "label": "11",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "12",
+   "label": "12",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "13",
+   "label": "13",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "14",
+   "label": "14",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "15",
+   "label": "15",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 6
+  },
+  {
+   "file": "16",
+   "label": "16",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 9,
+   "output_bytes": 2
+  },
+  {
+   "file": "17",
+   "label": "17",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 9,
+   "output_bytes": 2
+  },
+  {
+   "file": "18",
+   "label": "18",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13,
+   "output_bytes": 6
+  },
+  {
+   "file": "19",
+   "label": "19",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 14,
+   "output_bytes": 7
+  },
+  {
+   "file": "20",
+   "label": "20",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13,
+   "output_bytes": 6
+  },
+  {
+   "file": "21",
+   "label": "21",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13,
+   "output_bytes": 6
+  },
+  {
+   "file": "22",
+   "label": "22",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13,
+   "output_bytes": 6
+  },
+  {
+   "file": "23",
+   "label": "23",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13,
+   "output_bytes": 6
+  },
+  {
+   "file": "24",
+   "label": "24",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 12,
+   "output_bytes": 5
+  },
+  {
+   "file": "25",
+   "label": "25",
+   "score": 4.0,
+   "is_sample": false,
+   "description": null,
+   "input_bytes": 13,
+   "output_bytes": 6
+  }
+ ],
+ "files": [
+  "interactor/interactor.cpp",
+  "interactor/testlib.h",
+  "interactor/communication-config.json",
+  "attachments/ito_testing_tool.py"
+ ],
+ "statement_content_as_stored": "[下载 ito_testing_tool.py](/api/v1/problems/21/attachments/01a26a1a-3267-71f3-aaab-739205be4ac5)"
+}

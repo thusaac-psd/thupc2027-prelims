@@ -1,0 +1,83 @@
+#include <iostream>
+using namespace std;
+long long t,tmp;
+long long sx[4];
+long long sy[4];
+long long tx[3];
+long long ty[3];
+long long m[3];
+long long n[3];
+long long cx,cy,rx,ry;
+long long ans[3][3] = {{1,3,2},{3,2,1},{2,1,3}};
+bool init()
+{
+    cx = sx[1]-sx[0];
+    cy = sy[1]-sy[0];
+    rx = sx[2]-sx[1];
+    ry = sy[2]-sy[1];
+    if(rx == 0||(cx*ry-rx*cy) == 0)
+        return true;
+    return false;
+}
+int main()
+{
+    cin>>t;
+    while(t--)
+    {
+        for(long long i = 0;i < 3;i++)
+            cin>>sx[i]>>sy[i];
+        for(long long i = 0;i < 3;i++)
+            cin>>tx[i]>>ty[i];/*
+        for(long long i = 0;i < 3;i++)
+        {
+            sx[i]+=1e9+7;
+            sy[i]+=1e9+7;
+            tx[i]+=1e9+7;
+            ty[i]+=1e9+7;
+        }*/
+        if(init())
+        {
+            sx[4] = sx[0];
+            sy[4] = sy[0];
+            for(long long i = 0;i < 3;i++)
+                sx[i] = sx[i+1];
+            for(long long i = 0;i < 3;i++)
+                sy[i] = sy[i+1];
+        }
+        if(init())
+        {
+            sx[4] = sx[0];
+            sy[4] = sy[0];
+            for(long long i = 0;i < 3;i++)
+                sx[i] = sx[i+1];
+            for(long long i = 0;i < 3;i++)
+                sy[i] = sy[i+1];
+        }
+        init();
+        for(long long i = 0;i < 3;i++)
+        {
+            m[i] = (cx*ty[i]-rx*tx[i])/(cx*ry-rx*cy);
+            n[i] = (ty[i]-m[i]*ry)/rx;
+        }
+        for(long long i = 0;i < 3;i++)
+            if(n[i]*rx+m[i]*ry != ty[i]||n[i]*cx+m[i]*cy != tx[i])
+                goto out;
+        if((m[0] == m[1]&&m[1] == m[2])||(n[0] == n[1]&&n[1] == n[2]))
+            goto out;
+        if(n[0]-n[1]>1||n[0]-n[1]<-1||n[0]-n[2]>1||n[0]-n[2]<-1||n[2]-n[1]>1||n[2]-n[1]<-1)
+            goto out;
+        if(m[0]-m[1]>1||m[0]-m[1]<-1||m[0]-m[2]>1||m[0]-m[2]<-1||m[2]-m[1]>1||m[2]-m[1]<-1)
+            goto out;
+        //for(long long i = 0;i < 3;i++)
+        //    cout<<ans[n[i]%3][m[i]%3]<<endl;
+        for(long long i = 0;i < 3;i++)
+            if(ans[n[i]%3][m[i]%3] != i+1)
+                goto out;
+        cout<<"yes"<<endl;
+        continue;
+        out:;
+        cout<<"no"<<endl;
+    }
+    return 0;
+}
+//long long long long
